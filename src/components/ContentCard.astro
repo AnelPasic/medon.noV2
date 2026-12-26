@@ -1,0 +1,141 @@
+---
+import type { CardDecorationAlignment, CardPrice } from '../lib/section-cards';
+import MediaVideo from './MediaVideo.astro';
+import YoutubePlayer from './YoutubePlayer.astro';
+import MediaSwitch from './MediaSwitch.astro';
+import DeviceCardMedia from './DeviceCardMedia.astro';
+import { resolveDeviceCardMedia } from '../lib/card-media';
+import type { MediaDefault, MediaPosition, YoutubeVideo } from '../lib/youtube';
+import { resolveVideo, type MediaVideo as VideoData } from '../lib/media-video';
+import Arrow from './Arrow.astro';
+import CardContent from './CardContent.astro';
+import type {HTMLAttributes} from 'astro/types';
+import { resolveCardImage, type CardImage } from '../lib/card-image';
+import type { CardDecoration } from '../lib/card-decoration';
+import { actionClasses, buttonChoice, type ButtonStyle } from '../lib/section-buttons';
+import type {CardDescriptionDisplay} from '../lib/card-description';
+import { surfaceAttribute, surfaceClasses, type Surface } from '../lib/surface';
+
+interface Props extends CardDecoration {
+  class?: string;
+  bodyClass?: string;
+  titleId?: string;
+  attributes?: HTMLAttributes<'article'>;
+  title: string;
+  headline?: string;
+  descriptionDisplay?: CardDescriptionDisplay;
+  image?: CardImage;
+  video?: VideoData;
+  youtube?: YoutubeVideo;
+  mobileMedia?: Parameters<typeof resolveDeviceCardMedia>[0]['mobileMedia'];
+  desktopMedia?: Parameters<typeof resolveDeviceCardMedia>[0]['desktopMedia'];
+  mediaDefault?: MediaDefault;
+  mediaPosition?: MediaPosition;
+  text?: string;
+  price?: CardPrice;
+  decorationAlignment?: CardDecorationAlignment;
+  surface?: Surface;
+  hoverSurface?: Surface;
+  number?: string;
+  href?: string;
+  label?: string;
+  titleTerms?: string[];
+  textTerms?: string[];
+  linkVariant?: 'button' | 'text';
+  buttonStyle?: ButtonStyle;
+  transparent?: boolean;
+}
+const { title, headline, text, price, surface, number, href, label, iconName, badge, badgeClass, badgeStyle, badgeSize,
+  titleTerms = [], textTerms = [], linkVariant = 'button', buttonStyle, transparent = false } = Astro.props;
+const heading = headline?.trim();
+const descriptionDisplay=Astro.props.descriptionDisplay??'default';
+const { youtube, mediaDefault, mediaPosition, decorationAlignment } = Astro.props;
+const video = youtube ? undefined : resolveVideo(Astro.props.video);
+const image = (youtube || mediaDefault || !video) ? resolveCardImage(Astro.props.image) : undefined;
+const variants = resolveDeviceCardMedia(Astro.props);
+const media = Boolean(variants || image || youtube || video);
+const switchable = Boolean(image && (youtube || video));
+const iconBesideTitle = Boolean(title.trim()) && !heading && !badge?.trim() && Boolean(iconName || Astro.slots.has('icon'));
+const selected = surfaceAttribute(surface) ?? 'base-100';
+const hoverSurface = surfaceAttribute(Astro.props.hoverSurface);
+const hoverStyle = hoverSurface ? {
+  '--card-hover-bg': 'var(--color-' + hoverSurface + ')',
+  '--card-hover-text': 'var(--color-' + (hoverSurface.startsWith('base-') ? 'base' : hoverSurface) + '-content)',
+} : undefined;
+const attributeStyle = Astro.props.attributes?.style;
+const cardStyle = !hoverStyle ? attributeStyle : typeof attributeStyle === 'string'
+  ? attributeStyle + ';' + Object.entries(hoverStyle).map(([name, value]) => name + ':' + value).join(';')
+  : { ...attributeStyle, ...hoverStyle };
+const action = buttonChoice(buttonStyle) ?? (linkVariant === 'text' ? 'link' : 'btn');
+const supplemental=Astro.slots.has('default');
+const hasBody=Boolean(title.trim() || heading || price || text?.trim() || badge?.trim() || iconName ||
+  Astro.slots.has('icon') || supplemental || href || Astro.slots.has('actions'));
+const position=media && mediaPosition ? mediaPosition : undefined;
+const side=hasBody && (position==='left'||position==='right');
+const contentProps={title,headline:heading,text,price,descriptionDisplay,number,titleTerms,textTerms,iconName,badge,badgeClass,badgeStyle,badgeSize,decorationAlignment,iconBesideTitle,titleId:Astro.props.titleId};
+---
+<article {...Astro.props.attributes} class:list={['card min-w-0 wrap-anywhere',Astro.props.class,
+  transparent ? 'bg-transparent card-border border-base-300' : surfaceClasses(selected),
+  hoverSurface && 'hover:bg-(--card-hover-bg) hover:text-(--card-hover-text) focus-within:bg-(--card-hover-bg) focus-within:text-(--card-hover-text)',
+  !transparent && selected === 'base-200' && 'border border-base-300',
+]} style={cardStyle} data-card-media-position={position} data-card-media-side={side ? position : undefined} data-content-card data-box-variant="card" data-surface={transparent ? undefined : selected}>
+  {variants ? <DeviceCardMedia variants={variants} /> : media && <MediaSwitch enabled={switchable} initial={mediaDefault}>
+    <Fragment slot="video">{youtube ? <figure class="shrink-0 rounded-none"><YoutubePlayer video={youtube} /></figure>
+      : video && <figure class="shrink-0 rounded-none"><MediaVideo video={video} /></figure>}</Fragment>
+    <Fragment slot="image">{image && <figure class="shrink-0">
+      <img src={image.src} alt={image.alt} width="1200" height="800" loading="lazy" decoding="async"
+        class="aspect-3/2 w-full object-cover" style={{ objectPosition: image.positionX + '% ' + image.positionY + '%' }} />
+    </figure>}</Fragment>
+  </MediaSwitch>}
+  {hasBody && <div class:list={['card-body min-w-0', heading ? 'gap-0 p-(--panel-pad-lg) max-[1100px]:p-(--panel-pad)' : 'gap-5',Astro.props.bodyClass]}>
+    {supplemental ? <header class:list={['flex min-w-0 flex-col',heading?'gap-0':'gap-5']}>
+      <CardContent {...contentProps}><slot name="icon" slot="icon" /></CardContent>
+    </header> : <CardContent {...contentProps}><slot name="icon" slot="icon" /></CardContent>}
+    <slot />
+    {(href || Astro.slots.has('actions')) && <div class:list={['card-actions', action === 'link' ? 'mt-auto pt-3' : 'mt-3']}>
+      <slot name="actions">
+        {href && <a class={actionClasses(action)} href={href}>{label || title}<Arrow diagonal /></a>}
+      </slot>
+    </div>}
+  </div>}
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('details[data-card-description="hover"]').forEach(details=>{
+    const summary=details.querySelector('summary')!;
+    let pinned=false,hovering=false;
+    summary.addEventListener('pointerenter',event=>{
+      if(event.pointerType!=='mouse'||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+      hovering=true;details.open=true;
+    });
+    details.addEventListener('pointerleave',event=>{
+      if(event.pointerType!=='mouse')return;
+      hovering=false;
+      const focusedContent=details.contains(document.activeElement)&&document.activeElement!==summary;
+      if(!pinned&&!focusedContent)details.open=false;
+    });
+    summary.addEventListener('click',event=>{
+      if(event.defaultPrevented||(event.target instanceof Element&&event.target.closest('a,button')))return;
+      event.preventDefault();pinned=!pinned;details.open=pinned||hovering;
+    });
+    details.addEventListener('focusout',event=>{
+      if(!details.contains(event.relatedTarget as Node)&&!pinned&&!hovering)details.open=false;
+    });
+    details.addEventListener('keydown',event=>{
+      if(event.key!=='Escape')return;
+      pinned=false;hovering=false;details.open=false;summary.focus();event.preventDefault();
+    });
+  });
+</script>
+</article>
+
+<style>
+  .card:has([data-card-detail-link]) > :is(mws-device-card-media, mws-media-switch, figure:has(video, mws-youtube)) {
+    position: relative;
+    z-index: 20;
+  }
+  :global(.section-items) > [data-card-media-position]:only-child { grid-column: 1 / -1; }
+  @media (min-width: 901px) {
+    [data-card-media-side] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+    [data-card-media-side="right"] > :is(figure, mws-media-switch, mws-device-card-media) { grid-area: 1 / 2; }
+    [data-card-media-side="right"] > .card-body { grid-area: 1 / 1; }
+  }
+</style>

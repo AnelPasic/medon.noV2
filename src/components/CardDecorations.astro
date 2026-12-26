@@ -1,0 +1,23 @@
+---
+import type { CardDecorationAlignment } from '../lib/section-cards';
+import type { CardDecoration } from '../lib/card-decoration';
+import CardBadge from './CardBadge.astro';
+import PhosphorIcon from './PhosphorIcon.astro';
+
+interface Props extends CardDecoration { title?: string; alignment?: CardDecorationAlignment; }
+const { iconName, badge, badgeClass, badgeStyle, badgeSize, title, alignment } = Astro.props;
+const aligned = alignment !== undefined && alignment !== 'default';
+const badgeOnRight = alignment === 'icon-left-badge-right';
+const badgeClasses = [(!badgeSize || badgeSize === 'default') && 'badge-sm min-h-5 py-1', badgeOnRight && 'order-last ms-auto'];
+---
+{(title || iconName || badge?.trim()) && <div class:list={['flex min-w-0', aligned ? ['flex-wrap', alignment === 'right' ? 'justify-end' : 'justify-start'] : 'justify-between', title
+  ? 'mb-[26px] items-center gap-(--gap-sm) max-[900px]:mb-[18px]'
+  : 'items-start gap-3']} data-card-decorations>
+  {title
+    ? <div class={aligned ? 'contents' : 'flex min-w-0 flex-col items-start gap-2'}>
+        <span class:list={['text-(length:--type-body) font-semibold leading-(--leading-body)', aligned && 'w-full']} data-card-topline>{title}</span>
+        <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class:list={badgeClasses} />
+      </div>
+    : <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class:list={badgeClasses} />}
+  {iconName ? <PhosphorIcon name={iconName} class={aligned ? 'card-icon' : 'card-icon ml-auto'} /> : <slot name="icon" />}
+</div>}
