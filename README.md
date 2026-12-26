@@ -56,7 +56,7 @@ An Antigravity or Codex run should read `AGENTS.md` in the exported project, ver
 
 For minimal, optional Home/Service/Article starter examples (not another CMS or blueprint), see [`CONTENT-04-PAGE-PATTERNS.md`](CONTENT-04-PAGE-PATTERNS.md). New CMS interface labels should use English; existing labels remain unchanged.
 
-The starter now matches Oslo: **Tjenester → Alle tjenester** and **Innsikt → Artikler** are separate native Create/Edit/Delete collections, each covering original and new pages. See [`CONTENT-06-ADD-DELETE-PAGES.md`](CONTENT-06-ADD-DELETE-PAGES.md). The six non-service demo pages remain protected. Deleting an existing service requires link and redirect checks.
+Medon has one Pages CMS group per service area. Each group has a **Hovedside** editor and an **Undersider** collection. See [`CONTENT-06-ADD-DELETE-PAGES.md`](CONTENT-06-ADD-DELETE-PAGES.md) for the source paths and URL conventions. **Innsikt → Artikler** manages articles separately.
 
 ## CMS architecture
 

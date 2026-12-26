@@ -1,12 +1,28 @@
 /** Validate only newly CMS-managed page files; never touch existing core pages. */
 const simple=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const article=/^innsikt\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const servicePath=/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/;
 const blocked=new Set(['home','forfatter','404','design-system','sitemap.xml','priser','kontakt','om','innsikt','artikkel']);
 const fixedRoots=new Set(['404.json','home.json','kontakt.json','om.json','priser.json']);
 export function assertManagedPageSource(source:string,raw:unknown):void{
  const relative=source.replace(/\\/g,'/').split('/content/pages/')[1];
  if(!relative)throw new Error('Invalid source path: '+source);
- // Native unified service collection creates root JSON next to the seeded service.
+ if (relative.startsWith('services/')) {
+  const main = /^services\/(.+)\/index\.json$/.exec(relative);
+  const subpage = /^services\/(.+)\/subpages\/([^/]+)\.json$/.exec(relative);
+  const page = raw as {slug?:unknown;kind?:unknown} | null;
+  const group = main?.[1] ?? subpage?.[1];
+  if (!group || !servicePath.test(group) || blocked.has(group.split('/')[0])) {
+   throw new Error('Invalid service group path: '+source);
+  }
+  if (page?.kind !== 'service' || typeof page.slug !== 'string' || !servicePath.test(page.slug)) {
+   throw new Error('Invalid grouped service page: '+source);
+  }
+  if (main && page.slug === group) return;
+  if (subpage && page.slug.startsWith(group+'/') && simple.test(page.slug.slice(group.length+1))
+    && subpage[2] === page.slug.replaceAll('/', '-')) return;
+  throw new Error('Grouped service filename/slug mismatch: '+source);
+ }
  if(!relative.includes('/')){
   if(fixedRoots.has(relative))return;
   if(!raw||typeof raw!=='object')throw new Error('Invalid root page content: '+source);

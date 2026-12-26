@@ -3,6 +3,7 @@ import { safeCmsHref } from './cms-link-choice.ts';
 import { surfaceSchema } from './surface.ts';
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const serviceSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/);
 const articleSlug = z.string().regex(/^innsikt\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const nonempty = z.string().trim().min(1);
 const optional = <T extends z.ZodType>(schema: T) =>
@@ -27,8 +28,8 @@ export const articleSchema = optional(z.object({
   publishedOn: optional(z.iso.date()),
   updatedOn: optional(z.iso.date()),
   authors: list(slug),
-  primaryService: optional(slug),
-  secondaryServices: list(slug),
+  primaryService: optional(serviceSlug),
+  secondaryServices: list(serviceSlug),
   keyPoints: list(nonempty),
   sidebarCta: z.preprocess(value => {
     if (value && typeof value === 'object' && !Array.isArray(value)

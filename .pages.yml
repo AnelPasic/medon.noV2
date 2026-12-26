@@ -1851,45 +1851,289 @@ content:
       - { name: kind, label: Sidetype, type: string, required: true, readonly: true }
       - { name: advanced, component: advancedScripts }
 
-  - name: serviceGroup
-    label: Tjenester
+  - name: nettsiderServiceGroup
+    label: Nettsider
     type: group
     items:
-      - name: services
-        label: Alle tjenester
+      - name: nettsiderServiceMain
+        label: Hovedside
+        type: file
+        path: src/content/pages/services/nettsider/index.json
+        format: json
+        operations: { create: true, rename: false, delete: false }
+        fields:
+          - { name: slug, label: Page URL slug, type: string, required: true, default: nettsider, pattern: "^nettsider$" }
+          - *rootSeo
+          - *rootHero
+          - &serviceSections { name: sections, component: builderSections, required: false }
+          - &serviceFaq { name: faq, component: builderFaq }
+          - &serviceListing { name: listing, component: builderListing }
+          - &serviceKind { name: kind, label: Page type, type: string, required: true, readonly: true, hidden: true, default: service }
+          - &serviceAdvanced { name: advanced, component: advancedScripts }
+      - name: nettsiderServiceSubpages
+        label: Undersider
         type: collection
-        path: src/content/pages
-        exclude:
-          - 404.json
-          - home.json
-          - kontakt.json
-          - om.json
-          - priser.json
+        path: src/content/pages/services/nettsider/subpages
         format: json
         subfolders: false
         filename: { template: "{fields.slug}.json", field: false }
         operations: { create: true, rename: false, delete: true }
-        description: "Create, edit or delete services here. Delete also applies to existing services. Check inbound links and redirects first. Core and article pages stay protected."
-        view:
-          primary: seo.title
-          fields: [seo.title, slug]
-          search: [seo.title, slug]
+        view: &serviceSubpageView { primary: seo.title, fields: [seo.title, slug], search: [seo.title, slug] }
         fields:
           - name: slug
             label: Page URL slug
             type: string
             required: true
             pattern:
-              regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-              message: "Use lowercase letters, numbers and hyphens."
-            description: "Public URL /your-slug/. Existing page URLs must keep their original filenames."
+              regex: "^nettsider/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use nettsider/page-name with lowercase letters, numbers and hyphens."
           - *rootSeo
           - *rootHero
-          - { name: sections, component: builderSections }
-          - { name: faq, component: builderFaq }
-          - { name: listing, component: builderListing }
-          - { name: kind, label: Page type, type: string, required: true, readonly: true, hidden: true, default: service }
-          - { name: advanced, component: advancedScripts }
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+
+  - name: googleAdsServiceGroup
+    label: Google Ads
+    type: group
+    items:
+      - name: googleAdsServiceMain
+        label: Hovedside
+        type: file
+        path: src/content/pages/services/google-ads/index.json
+        format: json
+        operations: { create: true, rename: false, delete: false }
+        fields:
+          - { name: slug, label: Page URL slug, type: string, required: true, default: google-ads, pattern: "^google-ads$" }
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+      - name: googleAdsServiceSubpages
+        label: Undersider
+        type: collection
+        path: src/content/pages/services/google-ads/subpages
+        format: json
+        subfolders: false
+        filename: { template: "{fields.slug}.json", field: false }
+        operations: { create: true, rename: false, delete: true }
+        view: *serviceSubpageView
+        fields:
+          - name: slug
+            label: Page URL slug
+            type: string
+            required: true
+            pattern:
+              regex: "^google-ads/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use google-ads/page-name with lowercase letters, numbers and hyphens."
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+
+  - name: chatgptAdsServiceGroup
+    label: ChatGPT Ads
+    type: group
+    items:
+      - name: chatgptAdsServiceMain
+        label: Hovedside
+        type: file
+        path: src/content/pages/services/chatgpt-ads/index.json
+        format: json
+        operations: { create: true, rename: false, delete: false }
+        fields:
+          - { name: slug, label: Page URL slug, type: string, required: true, default: chatgpt-ads, pattern: "^chatgpt-ads$" }
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+      - name: chatgptAdsServiceSubpages
+        label: Undersider
+        type: collection
+        path: src/content/pages/services/chatgpt-ads/subpages
+        format: json
+        subfolders: false
+        filename: { template: "{fields.slug}.json", field: false }
+        operations: { create: true, rename: false, delete: true }
+        view: *serviceSubpageView
+        fields:
+          - name: slug
+            label: Page URL slug
+            type: string
+            required: true
+            pattern:
+              regex: "^chatgpt-ads/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use chatgpt-ads/page-name with lowercase letters, numbers and hyphens."
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+
+  - name: nettbutikkServiceGroup
+    label: Nettbutikk og e-handel
+    type: group
+    items:
+      - name: nettbutikkServiceMain
+        label: Hovedside
+        type: file
+        path: src/content/pages/services/tjenester/nettbutikk/index.json
+        format: json
+        operations: { create: true, rename: false, delete: false }
+        fields:
+          - { name: slug, label: Page URL slug, type: string, required: true, default: tjenester/nettbutikk, pattern: "^tjenester/nettbutikk$" }
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+      - name: nettbutikkServiceSubpages
+        label: Undersider
+        type: collection
+        path: src/content/pages/services/tjenester/nettbutikk/subpages
+        format: json
+        subfolders: false
+        filename: { template: "{fields.slug}.json", field: false }
+        operations: { create: true, rename: false, delete: true }
+        view: *serviceSubpageView
+        fields:
+          - name: slug
+            label: Page URL slug
+            type: string
+            required: true
+            pattern:
+              regex: "^tjenester/nettbutikk/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use tjenester/nettbutikk/page-name with lowercase letters, numbers and hyphens."
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+
+  - name: markedsforingServiceGroup
+    label: Markedsføring
+    type: group
+    items:
+      - name: markedsforingServiceMain
+        label: Hovedside
+        type: file
+        path: src/content/pages/services/digital-markedsforing/index.json
+        format: json
+        operations: { create: true, rename: false, delete: false }
+        fields:
+          - { name: slug, label: Page URL slug, type: string, required: true, default: digital-markedsforing, pattern: "^digital-markedsforing$" }
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+      - name: markedsforingServiceSubpages
+        label: Undersider
+        type: collection
+        path: src/content/pages/services/digital-markedsforing/subpages
+        format: json
+        subfolders: false
+        filename: { template: "{fields.slug}.json", field: false }
+        operations: { create: true, rename: false, delete: true }
+        view: *serviceSubpageView
+        fields:
+          - name: slug
+            label: Page URL slug
+            type: string
+            required: true
+            pattern:
+              regex: "^digital-markedsforing/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use digital-markedsforing/page-name with lowercase letters, numbers and hyphens."
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+
+  - name: seoServiceGroup
+    label: SEO og optimalisering
+    type: group
+    items:
+      - name: seoServiceMain
+        label: Hovedside
+        type: file
+        path: src/content/pages/services/tjenester/optimalisering/index.json
+        format: json
+        operations: { create: true, rename: false, delete: false }
+        fields:
+          - { name: slug, label: Page URL slug, type: string, required: true, default: tjenester/optimalisering, pattern: "^tjenester/optimalisering$" }
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+      - name: seoServiceSubpages
+        label: Undersider
+        type: collection
+        path: src/content/pages/services/tjenester/optimalisering/subpages
+        format: json
+        subfolders: false
+        filename: { template: "{fields.slug}.json", field: false }
+        operations: { create: true, rename: false, delete: true }
+        view: *serviceSubpageView
+        fields:
+          - name: slug
+            label: Page URL slug
+            type: string
+            required: true
+            pattern:
+              regex: "^tjenester/optimalisering/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use tjenester/optimalisering/page-name with lowercase letters, numbers and hyphens."
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+
+  - name: serviceGroup
+    label: Tjenesteeksempel
+    type: group
+    items:
+      - name: demoService
+        label: Eksempelside
+        type: file
+        path: src/content/pages/tjeneste.json
+        format: json
+        operations: { create: false, rename: false, delete: false }
+        fields:
+          - *rootSlug
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
 
   - name: starterPriser
     label: Tilbud og priser
@@ -1997,6 +2241,22 @@ content:
           - { name: article, label: Article details, component: articleMetadata }
           - { name: kind, label: Page type, type: string, required: true, readonly: true, hidden: true, default: article }
           - { name: advanced, component: advancedScripts }
+      - name: services
+        label: Tjenestereferanser
+        description: Article service references. Edit pages in their own service group.
+        type: collection
+        path: src/content/pages
+        format: json
+        subfolders: true
+        exclude: [404.json, home.json, kontakt.json, om.json, priser.json, managed-articles]
+        operations: { create: false, rename: false, delete: false }
+        view: *serviceSubpageView
+        fields:
+          - *rootSlug
+          - name: seo
+            type: object
+            fields:
+              - { name: title, label: Page title, type: string, readonly: true }
       - name: articleAuthors
         label: Authors
         type: collection

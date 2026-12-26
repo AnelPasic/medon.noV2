@@ -43,10 +43,9 @@ test('native CMS exposes the one shared editorial hierarchy across all pages', (
   assert.equal(articles?.name,'managedArticles');
   assert.equal(articles?.label,'Artikler');
   assert.deepEqual(articles?.operations,{create:true,rename:false,delete:true});
-  const services=cms.content.find(x=>x.name==='serviceGroup')?.items?.[0];
-  assert.equal(services?.label,'Alle tjenester');
-  assert.equal(services?.path,'src/content/pages');
-  assert.ok(!services.exclude.includes('tjeneste.json'));
+  const demo=cms.content.find(x=>x.name==='serviceGroup')?.items?.[0];
+  const services=cms.content.filter(entry=>entry.name.endsWith('ServiceGroup')).flatMap(entry=>entry.items);
+  assert.equal(services.length,12);
   const standardPageFields=['slug','seo','hero','sections','faq','listing','kind','advanced'];
   for(const entry of entries){
     assert.ok(existsSync(join(root,entry.path)),entry.path);
@@ -55,7 +54,7 @@ test('native CMS exposes the one shared editorial hierarchy across all pages', (
     assert.equal(entry.fields.find(field=>field.name==='sections').component,'builderSections');
   }
   const articleFields=['slug','seo','hero','articleSummary','sections','faq','listing','article','kind','advanced'];
-  for (const entry of [...entries,services,articles]) {
+  for (const entry of [...entries,demo,...services,articles]) {
     const expected=entry===articles?articleFields:standardPageFields;
     assert.deepEqual(entry.fields.map(field=>field.name).filter(name=>expected.includes(name)),expected,entry.name);
     assert.equal(entry.fields.find(field=>field.name==='advanced')?.component,'advancedScripts');

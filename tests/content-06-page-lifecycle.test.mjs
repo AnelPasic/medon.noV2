@@ -16,29 +16,43 @@ const old=[
  ...readdirSync(new URL('../src/content/pages/managed-articles/',import.meta.url)).filter(f=>f.endsWith('.json')).map(f=>'managed-articles/'+f),
 ].map(f=>json('../src/content/pages/'+f));
 
-test('CONTENT-06: unified service menu and native article Add/Delete; fixed editors protected',()=>{
- const group=cms.content.find(x=>x.name==='serviceGroup');
- assert.equal(group.label,'Tjenester');
- assert.equal(group.type,'group');
- assert.deepEqual(group.items.map(x=>x.name),['services']);
- const service=group.items[0];
- assert.equal(service.label,'Alle tjenester');
- assert.equal(service.path,'src/content/pages');
- assert.equal(service.subfolders,false);
- assert.deepEqual(service.operations,{create:true,rename:false,delete:true});
- assert.deepEqual(service.filename,{template:'{fields.slug}.json',field:false});
- assert.deepEqual([...service.exclude].sort(),['404.json','home.json','kontakt.json','om.json','priser.json'].sort());
- assert.equal(service.fields.find(f=>f.name==='advanced')?.component,'advancedScripts');
- assert.equal(service.fields[0].readonly,undefined);
- assert.equal(service.fields[0].required,true);
- assert.equal(service.fields.find(f=>f.name==='kind').default,'service');
- assert.equal(service.fields.find(f=>f.name==='kind').hidden,true);
- assert.equal(service.fields.find(f=>f.name==='hero').component,'standardPageHero');
- assert.equal(service.fields.find(f=>f.name==='sections').component,'builderSections');
- assert.ok(!cms.content.some(x=>x.name==='managedServices'||x.name==='starterTjeneste'));
+test('CONTENT-06: each service area owns its main page and subpages',()=>{
+ const groups=cms.content.filter(entry=>entry.name.endsWith('ServiceGroup'));
+ assert.deepEqual(groups.map(group=>group.label),[
+  'Nettsider','Google Ads','ChatGPT Ads','Nettbutikk og e-handel','Markedsføring','SEO og optimalisering'
+ ]);
+ for(const group of groups){
+  assert.equal(group.type,'group');
+  const [main,subpages]=group.items;
+  const slug=main.fields.find(field=>field.name==='slug').default;
+  const folder='src/content/pages/services/'+slug;
+  assert.equal(main.type,'file');
+  assert.equal(main.path,folder+'/index.json');
+  assert.deepEqual(main.operations,{create:true,rename:false,delete:false});
+  assert.equal(subpages.type,'collection');
+  assert.equal(subpages.path,folder+'/subpages');
+  assert.equal(subpages.subfolders,false);
+  assert.deepEqual(subpages.operations,{create:true,rename:false,delete:true});
+  assert.deepEqual(subpages.filename,{template:'{fields.slug}.json',field:false});
+  const pattern=new RegExp(subpages.fields[0].pattern.regex);
+  assert.ok(pattern.test(slug+'/eksempel'));
+  assert.ok(!pattern.test('annen-tjeneste/eksempel'));
+  for(const editor of [main,subpages]){
+   assert.equal(editor.fields.find(field=>field.name==='kind').default,'service');
+   assert.equal(editor.fields.find(field=>field.name==='hero').component,'standardPageHero');
+  }
+ }
+ const demo=cms.content.find(entry=>entry.name==='serviceGroup').items[0];
+ assert.equal(demo.path,'src/content/pages/tjeneste.json');
+ assert.equal(demo.operations.delete,false);
  const insight=cms.content.find(x=>x.name==='insightGroup');
- assert.deepEqual(insight.items.map(x=>x.name),['managedArticles','articleAuthors']);
- const [article,authors]=insight.items;
+ assert.deepEqual(insight.items.map(x=>x.name),['managedArticles','services','articleAuthors']);
+ const [article,services,authors]=insight.items;
+ assert.equal(services.subfolders,true);
+ assert.deepEqual(services.operations,{create:false,rename:false,delete:false});
+ assert.ok(services.exclude.includes('managed-articles'));
+ for(const field of ['primaryService','secondaryServices'])
+  assert.equal(cms.components.articleMetadata.fields.find(entry=>entry.name===field).options.collection,services.name);
  assert.equal(authors.type,'collection');
  assert.equal(authors.path,'src/content/authors');
  assert.equal(authors.operations.rename,false);
@@ -63,9 +77,9 @@ test('CONTENT-06: unified service menu and native article Add/Delete; fixed edit
 test('CONTENT-06: synthetic create/read/page-list/delete roundtrip in isolated folders',()=>{
  const tmp=mkdtempSync(join(tmpdir(),'mws-page-lifecycle-'));
  try{
-  for(const d of ['managed-articles'])mkdirSync(join(tmp,d));
+  for(const d of ['managed-articles','services/tjenester/nettbutikk/subpages'])mkdirSync(join(tmp,d),{recursive:true});
   const entries=[
-   {folder:'',file:'demo-service.json',page:{...json('../src/content/pages/tjeneste.json'),slug:'demo-service'}},
+   {folder:'services/tjenester/nettbutikk/subpages',file:'tjenester-nettbutikk-demo-service.json',page:{...json('../src/content/pages/tjeneste.json'),slug:'tjenester/nettbutikk/demo-service'}},
    {folder:'managed-articles',file:'innsikt-demo-guide.json',page:{...json('../src/content/pages/managed-articles/innsikt-artikkel.json'),slug:'innsikt/demo-guide'}}
   ];
   for(const e of entries){
@@ -73,11 +87,11 @@ test('CONTENT-06: synthetic create/read/page-list/delete roundtrip in isolated f
    const file=join(tmp,e.folder,e.file);writeFileSync(file,JSON.stringify(e.page));
    assertManagedPageSource('src/content/pages/'+(e.folder?e.folder+'/':'')+e.file,JSON.parse(readFileSync(file,'utf8')));
   }
-  assert.equal(publicPath(entries[0].page.slug),'/demo-service/');
+  assert.equal(publicPath(entries[0].page.slug),'/tjenester/nettbutikk/demo-service/');
   assert.equal(publicPath(entries[1].page.slug),'/innsikt/demo-guide/');
   const available=[...old,...entries.map(e=>e.page)];
   assertInternalTargets(available,entries.map(e=>e.page));
-  for(const [scope,slug] of [['pages','demo-service'],['articles','innsikt/demo-guide']]){
+  for(const [scope,slug] of [['pages','tjenester/nettbutikk/demo-service'],['articles','innsikt/demo-guide']]){
    const result=resolvePageList({source:scope,mode:'automatic',sort:'editorial',limit:12,layout:'cards',entries:[]},available);
    assert.ok(result.some(x=>x.slug===slug),slug);
   }
@@ -98,6 +112,14 @@ test('CONTENT-06: root service security, pinned picker and link safety',()=>{
  assert.throws(()=>assertManagedPageSource(source,{...page,kind:'article'}),/Wrong root service kind/);
  // Existing nested compatibility stays intact for old customer source files.
  assert.doesNotThrow(()=>assertManagedPageSource('src/content/pages/managed-services/managed-demo.json',page));
+ const group='src/content/pages/services/tjenester/nettbutikk';
+ const main={...base,slug:'tjenester/nettbutikk'};
+ const subpage={...base,slug:'tjenester/nettbutikk/shopify'};
+ assert.doesNotThrow(()=>assertManagedPageSource(group+'/index.json',main));
+ assert.throws(()=>assertManagedPageSource(group+'/index.json',subpage),/Grouped service filename\/slug mismatch/);
+ assert.throws(()=>assertManagedPageSource(group+'/subpages/shopify.json',subpage),/Grouped service filename\/slug mismatch/);
+ const article=json('../src/content/pages/managed-articles/innsikt-artikkel.json');
+ assert.equal(builderPageSchema.parse({...article,article:{...article.article,primaryService:main.slug}}).article.primaryService,main.slug);
  const tmp=mkdtempSync(join(tmpdir(),'mws-choice-stability-'));
  try{
   const folder=join(tmp,'pages');mkdirSync(folder);mkdirSync(join(folder,'managed-articles'));
