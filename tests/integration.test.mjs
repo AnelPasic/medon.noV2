@@ -235,8 +235,8 @@ test('Cloudflare Git preview foundation leaves indexing to provider controls',()
  assert.match(instructions,/not access control/);
  assert.match(agents,/DISCOVER → REUSE → PROVISION ONCE/);
  assert.match(agents,/never add parallel Pages/i);
- assert.match(target,/Status:\*\* UNVERIFIED/);
- assert.match(target,/Primary preview URL: UNKNOWN/);
+ assert.match(target,/https:\/\/github\.com\/AnelPasic\/medon\.noV2\b/);
+ assert.match(target,/https:\/\/medon-no-v2\.pages\.dev\//);
  assert.doesNotMatch(agents,/configure \*\*Cloudflare Pages Git integration\*\* for automatic/);
  const headerCss=read('src/styles/header-navigation.css');
  assert.match(headerCss,/\.site-shell \.site-header\.site-header--sticky\s*\{\s*position:\s*sticky;\s*top:\s*0;/);
