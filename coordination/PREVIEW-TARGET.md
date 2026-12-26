@@ -1,18 +1,10 @@
-# Preview target — fill after read-only discovery
+# Medon V2 preview
 
-**Status:** UNVERIFIED — no Cloudflare deployment or Git integration has been established by this template.
+- GitHub source: [AnelPasic/medon.noV2](https://github.com/AnelPasic/medon.noV2), branch `main`.
+- Cloudflare: Pages project `medon-no-v2`, using the native GitHub integration with automatic builds from `main`.
+- Preview: [medon-no-v2.pages.dev](https://medon-no-v2.pages.dev/).
+- Build: repository root, Node 24.12.0 from `.node-version`, `npm run build`, output `dist`.
+- Editorial workspace: [Pages CMS on main](https://app.pagescms.org/github/AnelPasic/medon.noV2/main), using the root `.pages.yml`.
+- Verification pending: first Git deployment and authenticated Pages CMS save, deploy, reopen, and restore.
 
-- Customer / project:
-- GitHub repository and branch:
-- Cloudflare product: UNKNOWN (Workers / Pages / other)
-- Cloudflare service/project name:
-- Primary preview URL: UNKNOWN
-- Integration: UNKNOWN (Workers Builds Git / GitHub Actions deploy / Pages Git)
-- Build / deploy commands and root:
-- Latest verified Git commit:
-- Latest matching Cloudflare deployment / version / timestamp:
-- Pages CMS repository/branch and authenticated save→Git→deploy→reopen evidence:
-- Cloudflare indexing / access controls (verified or unknown):
-- Reason for using this ONE target / OWNER exception for any additional target:
-
-**Policy:** Inspect actual GitHub + Cloudflare state before filling this in. A Wrangler config, `noindex`, CI check or claimed URL is not evidence of a deployed/secured site. Never store tokens or personal data. Preserve records in existing customer repositories.
+Cloudflare Pages was selected for the static Astro build. The separate `medon-no` Pages project remains linked to `AnelPasic/medon.no`. Use public-safe content on the V2 preview until any access restrictions are verified.
