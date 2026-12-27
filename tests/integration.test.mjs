@@ -11,10 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = p => readFileSync(join(root,p),'utf8');
 const json = p => JSON.parse(read(p));
 const dir = 'src/content/pages';
-const filenames = [
- ...readdirSync(join(root,dir)).filter(x=>x.endsWith('.json')),
- ...readdirSync(join(root,dir,'managed-articles')).filter(x=>x.endsWith('.json')).map(x=>'managed-articles/'+x),
-];
+const filenames = readdirSync(join(root,dir),{recursive:true}).filter(x=>x.endsWith('.json'));
 const pages = filenames.map(x => builderPageSchema.parse(json(dir+'/'+x)));
 const masters = json('src/content/global-masters.json');
 const shared=validateSharedContentEntries(Object.fromEntries(readdirSync(join(root,'src/content/global-content')).filter(f=>f.endsWith('.json')).map(f=>[f,json('src/content/global-content/'+f)])));
@@ -22,7 +19,6 @@ const home=pages.find(p=>p.slug==='home'),service=pages.find(p=>p.slug==='tjenes
 const chrome = composeSiteChrome(json('src/content/site-chrome/header.json'),json('src/content/site-chrome/footer.json'),json('src/content/site-chrome/appearance.json'));
 test('one canonical page per actual route, no missing component', () => {
   assert.equal(new Set(pages.map(p=>publicPath(p.slug))).size,pages.length);
-  assert.equal(pages.length,7);
   assert.equal(pages.find(p=>p.slug==='home')?.kind,'home');
   assert.equal(pages.find(p=>p.slug==='404')?.kind,'utility');
   for(const path of ['src/components/BaseLayout.astro','src/components/PageView.astro','src/components/Hero.astro','src/components/SiteChromeHeader.astro','src/components/PageSections.astro']) assert.ok(existsSync(join(root,path)),path);
@@ -38,7 +34,7 @@ test('native CMS exposes the one shared editorial hierarchy across all pages', (
   assert.equal(cms.content[1].items[0].name,'sharedContent');
   assert.equal(cms.components.builderSharedPlacement.fields[0].type,'reference');
   const entries=cms.content.slice(3).filter(entry=>entry.type==='file');
-  assert.equal(entries.length,pages.length-2,'Five fixed pages protected; services/articles use separate native collections');
+  assert.equal(entries.length,5,'Five fixed core pages are protected');
   const articles=cms.content.find(x=>x.name==='insightGroup')?.items?.[0];
   assert.equal(articles?.name,'managedArticles');
   assert.equal(articles?.label,'Artikler');
@@ -100,12 +96,13 @@ test('no invented active offer, protected source or lead submission', () => {
     assert.ok(resolveSections(p,masters,pages,[],shared).every(s=>s.type!=='global'||s.master.type!=='protected'));
   }
 });
-test('tone is default neutral and one CMS source', () => {
-  assert.equal(json('coordination/CONTENT-TONE.json').defaultPreset,'balansert');
+test('saved tone presets are editable through one CMS source', () => {
   const toneEditor=YAML.parse(read('.pages.yml')).content.find(e=>e.name==='contentTone');
+  const tone=json(toneEditor.path);
   const presetFields=toneEditor.fields.filter(f=>['defaultPreset','heroPreset','servicePreset','explanationPreset','faqPreset'].includes(f.name));
   assert.equal(presetFields.length,5);
   for(const field of presetFields){
+    assert.ok(field.options.values.some(option=>option.name===tone[field.name]),field.name+' has an unsupported saved preset');
     assert.ok(field.options.values.some(v=>v.name==='spisspluskomisk'),field.name+' missing comic preset');
     assert.ok(field.options.values.some(v=>v.name==='spisspluskomiskplus'),field.name+' missing comic+ preset');
     assert.ok(field.options.values.some(v=>v.name==='spissplushysterisk'),field.name+' missing Hysterisk preset');

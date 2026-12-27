@@ -38,7 +38,13 @@
       "_block": "content",
       "id": "introduksjon",
       "heading": "Dette leverer vi",
-      "body": "Demoinnhold - ikke et kundeløfte.",
+      "body": "Vi hjelper dere å bygge en ny nettside eller forbedre den dere har.",
+      "links": [
+        {
+          "label": "Nettsider",
+          "href": "/nettsider/"
+        }
+      ],
       "visibility": "visible"
     },
     {

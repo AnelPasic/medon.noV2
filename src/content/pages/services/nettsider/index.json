@@ -1,0 +1,38 @@
+{
+  "slug": "nettsider",
+  "kind": "service",
+  "seo": {
+    "title": "Nettsider og portaler | Medon",
+    "description": "Medon hjelper bedrifter med å planlegge, bygge og videreutvikle nettsider som er enkle å bruke og oppdatere."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Nettsider og portaler",
+    "support": "Vi hjelper dere å bygge en ny nettside eller forbedre den dere har.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om nettsiden",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Nettsider",
+    "summary": "Få hjelp til å bygge en ny nettside eller forbedre den dere har.",
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "dette-kan-vi-hjelpe-med",
+      "heading": "Fra planlegging til ferdig nettside",
+      "body": [
+        "Vi starter med å finne ut hva besøkende skal kunne gjøre på nettsiden, og hva dere selv trenger å kunne oppdatere. Det gir oss et grunnlag for å velge struktur, design og publiseringsløsning.",
+        "Har dere allerede en nettside? Vi kan hjelpe med å forbedre den, enten det gjelder innhold, navigasjon, lastetid eller koblinger til andre systemer."
+      ],
+      "visibility": "visible"
+    }
+  ],
+  "faq": []
+}

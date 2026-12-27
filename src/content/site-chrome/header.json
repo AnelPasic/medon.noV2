@@ -10,6 +10,12 @@
   "closeMenuLabel": "Lukk meny",
   "navigation": [
     {
+      "kind": "link",
+      "id": "nettsider",
+      "label": "Nettsider",
+      "href": "/nettsider/"
+    },
+    {
       "kind": "mega",
       "id": "tjenester",
       "label": "Tjenester",
