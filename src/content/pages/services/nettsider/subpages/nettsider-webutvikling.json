@@ -1,0 +1,46 @@
+{
+  "slug": "nettsider/webutvikling",
+  "kind": "service",
+  "seo": {
+    "title": "Webutvikling | Medon",
+    "description": "Vi bygger nye nettløsninger og utvider det dere allerede har når standardfunksjonene ikke strekker til."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Webutvikling",
+    "support": "Vi bygger nye nettløsninger og utvider det dere allerede har når standardfunksjonene ikke strekker til.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om webutvikling",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Webutvikling",
+    "summary": "Vi bygger nye nettløsninger og utvider det dere allerede har når standardfunksjonene ikke strekker til.",
+    "order": 20,
+    "visible": true,
+    "label": "Les om webutvikling"
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Bygg funksjonen dere trenger",
+      "body": [
+        "Noen prosjekter handler om en helt ny nettløsning. Andre starter med én oppgave som dagens nettside ikke løser, som et søk, en kundeportal eller en kobling til et annet system.",
+        "Vi avklarer hva funksjonen må gjøre, utvikler den og tester hvordan den fungerer med resten av løsningen."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettsidetjenester",
+          "href": "/nettsider/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

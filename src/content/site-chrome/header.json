@@ -10,10 +10,37 @@
   "closeMenuLabel": "Lukk meny",
   "navigation": [
     {
-      "kind": "link",
+      "kind": "dropdown",
       "id": "nettsider",
       "label": "Nettsider",
-      "href": "/nettsider/"
+      "href": "/nettsider/",
+      "toggleLabel": "Vis nettsidetjenester",
+      "links": [
+        {
+          "label": "Webdesign",
+          "href": "/nettsider/webdesign/"
+        },
+        {
+          "label": "Webutvikling",
+          "href": "/nettsider/webutvikling/"
+        },
+        {
+          "label": "Integrasjoner",
+          "href": "/nettsider/integrasjoner/"
+        },
+        {
+          "label": "Kundechat",
+          "href": "/nettsider/kundechat/"
+        },
+        {
+          "label": "GDPR og cookievarsel",
+          "href": "/nettsider/gdpr-og-cookievarsel/"
+        },
+        {
+          "label": "Rådgivning",
+          "href": "/nettsider/radgivning/"
+        }
+      ]
     },
     {
       "kind": "mega",

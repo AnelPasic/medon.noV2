@@ -1,0 +1,46 @@
+{
+  "slug": "nettsider/gdpr-og-cookievarsel",
+  "kind": "service",
+  "seo": {
+    "title": "GDPR og cookievarsel | Medon",
+    "description": "Vi kartlegger verktøyene på nettsiden og hjelper dere med det tekniske oppsettet for cookievarsel og samtykke."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "GDPR og cookievarsel",
+    "support": "Vi kartlegger verktøyene på nettsiden og hjelper dere med det tekniske oppsettet for cookievarsel og samtykke.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om gdpr og cookievarsel",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "GDPR og cookievarsel",
+    "summary": "Vi kartlegger verktøyene på nettsiden og hjelper dere med det tekniske oppsettet for cookievarsel og samtykke.",
+    "order": 50,
+    "visible": true,
+    "label": "Les om gdpr og cookievarsel"
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Få oversikt over hva nettsiden laster",
+      "body": [
+        "Vi går gjennom hvilke analyseverktøy, annonseringsskript og innebygde tjenester nettsiden bruker. Oversikten gjør det enklere å se hva som må konfigureres og testes.",
+        "Deretter setter vi opp cookievarselet og tester hvordan de aktuelle verktøyene reagerer på valgene besøkende tar."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettsidetjenester",
+          "href": "/nettsider/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

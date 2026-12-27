@@ -1214,6 +1214,7 @@ components:
                   values:
                     - { name: articles, label: Artikler }
                     - { name: pages, label: Tjenester og produkter }
+                    - { name: serviceSubpages, label: Subpages of this service }
                     - { name: cases, label: Godkjente kundecaser }
               - name: currentService
                 label: Articles linked to this service

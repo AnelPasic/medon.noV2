@@ -1,0 +1,46 @@
+{
+  "slug": "nettsider/radgivning",
+  "kind": "service",
+  "seo": {
+    "title": "Rådgivning | Medon",
+    "description": "Få hjelp til å avklare behov, valg av publiseringsløsning og hva dere bør prioritere på nettsiden."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Rådgivning",
+    "support": "Få hjelp til å avklare behov, valg av publiseringsløsning og hva dere bør prioritere på nettsiden.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om rådgivning",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Rådgivning",
+    "summary": "Få hjelp til å avklare behov, valg av publiseringsløsning og hva dere bør prioritere på nettsiden.",
+    "order": 60,
+    "visible": true,
+    "label": "Les om rådgivning"
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Avklar hva som er verdt å gjøre først",
+      "body": [
+        "Vi ser på hva nettsiden skal løse for virksomheten og hva besøkende trenger. Det gjør det enklere å vurdere hva dere kan beholde, forbedre eller bygge nytt.",
+        "Vi kan også hjelpe dere å sammenligne publiseringsløsninger og avklare behov for innhold, redigering og integrasjoner."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettsidetjenester",
+          "href": "/nettsider/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

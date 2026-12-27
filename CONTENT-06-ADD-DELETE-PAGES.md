@@ -9,3 +9,5 @@ Undersider kan slettes i samlingen. Sjekk interne lenker og eventuelle omdiriger
 Bruk **Innsikt → Artikler** for å opprette, redigere og slette artikler. Artikkelens tjenestevelger henter sider fra tjenestegruppene via **Tjenestereferanser**. Selve sidene redigeres i gruppene sine.
 
 Automatiske innholdslister finner nye tjenestesider ved neste bygg. Bruk **Manuell URL** når du vil velge en ny tjenesteside eksplisitt.
+
+På hovedsiden for **Nettsider** henter innholdslisten synlige undersider direkte under `/nettsider/`. Nedtrekksmenyen redigeres i **Globale Elementer → Toppmeny**.

@@ -24,6 +24,20 @@
   },
   "sections": [
     {
+      "_block": "pageList",
+      "id": "nettsidetjenester",
+      "heading": "Hva trenger dere hjelp med?",
+      "visibility": "visible",
+      "pageList": {
+        "source": "serviceSubpages",
+        "mode": "automatic",
+        "sort": "editorial",
+        "limit": 12,
+        "layout": "cards",
+        "columns": 3
+      }
+    },
+    {
       "_block": "content",
       "id": "dette-kan-vi-hjelpe-med",
       "heading": "Fra planlegging til ferdig nettside",

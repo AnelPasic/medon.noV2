@@ -1,0 +1,46 @@
+{
+  "slug": "nettsider/webdesign",
+  "kind": "service",
+  "seo": {
+    "title": "Webdesign | Medon",
+    "description": "Vi former strukturen og designet slik at folk finner det de leter etter på mobil og datamaskin."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Webdesign",
+    "support": "Vi former strukturen og designet slik at folk finner det de leter etter på mobil og datamaskin.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om webdesign",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Webdesign",
+    "summary": "Vi former strukturen og designet slik at folk finner det de leter etter på mobil og datamaskin.",
+    "order": 10,
+    "visible": true,
+    "label": "Les om webdesign"
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Gjør det enkelt å finne fram",
+      "body": [
+        "Vi starter med de viktigste oppgavene besøkende skal kunne løse. Det styrer hva som må få plass på forsiden, hvordan menyen bygges opp og hvor veien til kontakt bør ligge.",
+        "Deretter lager vi sideskisser og utformer design, typografi og komponenter som kan brukes på flere sider."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettsidetjenester",
+          "href": "/nettsider/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

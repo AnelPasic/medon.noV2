@@ -1,0 +1,46 @@
+{
+  "slug": "nettsider/kundechat",
+  "kind": "service",
+  "seo": {
+    "title": "Kundechat | Medon",
+    "description": "Vi setter opp chat på nettsiden slik at besøkende kan få svar på spørsmål mens de er der."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Kundechat",
+    "support": "Vi setter opp chat på nettsiden slik at besøkende kan få svar på spørsmål mens de er der.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om kundechat",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Kundechat",
+    "summary": "Vi setter opp chat på nettsiden slik at besøkende kan få svar på spørsmål mens de er der.",
+    "order": 40,
+    "visible": true,
+    "label": "Les om kundechat"
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Svar mens kunden vurderer",
+      "body": [
+        "Kundechat kan passe når besøkende ofte trenger et kort svar før de kan gå videre. Vi hjelper dere å velge mellom bemannet chat, automatiske svar eller en kombinasjon.",
+        "Vi tilpasser språk, utseende og hvordan spørsmål sendes videre til riktig person."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettsidetjenester",
+          "href": "/nettsider/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

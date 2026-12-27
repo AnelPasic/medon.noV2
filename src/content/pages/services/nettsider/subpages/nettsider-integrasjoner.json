@@ -1,0 +1,46 @@
+{
+  "slug": "nettsider/integrasjoner",
+  "kind": "service",
+  "seo": {
+    "title": "Integrasjoner | Medon",
+    "description": "Vi kobler nettsiden og andre systemer sammen, slik at dere slipper å registrere de samme opplysningene flere steder."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Integrasjoner",
+    "support": "Vi kobler nettsiden og andre systemer sammen, slik at dere slipper å registrere de samme opplysningene flere steder.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om integrasjoner",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Integrasjoner",
+    "summary": "Vi kobler nettsiden og andre systemer sammen, slik at dere slipper å registrere de samme opplysningene flere steder.",
+    "order": 30,
+    "visible": true,
+    "label": "Les om integrasjoner"
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "La systemene dele informasjon",
+      "body": [
+        "En integrasjon kan flytte henvendelser fra nettsiden til et kundesystem eller holde opplysninger oppdatert mellom løsninger.",
+        "Vi kartlegger hvilke data som skal flyttes, hvilket system som eier dem og hva som skal skje når en overføring feiler."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettsidetjenester",
+          "href": "/nettsider/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

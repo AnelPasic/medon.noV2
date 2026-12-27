@@ -66,7 +66,7 @@ test('PageList pages source retains legacy key but shows only services and produ
   const source=cms.components.builderSections.blocks.find(b=>b.name==='pageList').fields
     .find(f=>f.name==='pageList').fields.find(f=>f.name==='source');
   assert.equal(source.options.values.find(x=>x.name==='pages').label,'Tjenester og produkter');
-  assert.deepEqual(source.options.values.map(x=>x.name),['articles','pages','cases']);
+  assert.deepEqual(source.options.values.map(x=>x.name),['articles','pages','serviceSubpages','cases']);
   const saved=JSON.parse(JSON.stringify({source:'pages',mode:'automatic',sort:'editorial',limit:6,layout:'cards',entries:[]}));
   assert.equal(pageListSchema.parse(saved).source,'pages');
   const product=builderPageSchema.parse({...service,slug:'produkter/produkt',listing:{...service.listing,title:'Produkt',order:1}});
@@ -78,6 +78,21 @@ test('PageList pages source retains legacy key but shows only services and produ
   for(const excluded of ['home','innsikt/artikkel','oversikt','om','priser','kontakt','404'])assert.ok(!auto.includes(excluded),excluded);
   assert.deepEqual(resolvePageList({...saved,source:'articles'},available).map(x=>x.slug),['innsikt/artikkel']);
   assert.deepEqual(resolvePageList({...saved,mode:'manual',entries:[{_block:'page',slug:'innsikt/artikkel'},{_block:'page',slug:'oversikt'}]},available).map(x=>x.slug),['innsikt/artikkel','oversikt']);
+});
+
+test('Nettsider lists its direct service pages in the same order as the submenu', () => {
+  const parent=pages.find(page=>page.slug==='nettsider');
+  const list=parent.sections.find(section=>section._block==='pageList').pageList;
+  const unrelated=builderPageSchema.parse({...service,slug:'nettsider-prosjekter/webdesign'});
+  const grandchild=builderPageSchema.parse({...service,slug:'nettsider/webdesign/eksempel'});
+  const hidden=builderPageSchema.parse({...service,slug:'nettsider/skjult',listing:{visible:false}});
+  const candidates=[...pages,unrelated,grandchild,hidden];
+  const topLevel=chrome.navigation[0];
+  assert.equal(topLevel.href,'/nettsider/');
+  assert.equal(topLevel.kind,'dropdown');
+  assert.equal(topLevel.links.length,6);
+  assert.deepEqual(resolvePageList(list,candidates,[],parent.slug).map(item=>item.href),topLevel.links.map(link=>link.href));
+  assert.deepEqual(resolvePageList(list,candidates),[]);
 });
 
 test('neutral navigation routes exist and search/languages are not fake', () => {

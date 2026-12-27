@@ -1,3 +1,84 @@
 {
-  "redirects": []
+  "redirects": [
+    {
+      "from": "/tjenester/nettsider",
+      "to": "/nettsider/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/nettsider/",
+      "to": "/nettsider/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/nettsider-1",
+      "to": "/nettsider/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/nettsider-1/",
+      "to": "/nettsider/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/webdesign",
+      "to": "/nettsider/webdesign/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/webdesign/",
+      "to": "/nettsider/webdesign/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/webutvikling",
+      "to": "/nettsider/webutvikling/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/webutvikling/",
+      "to": "/nettsider/webutvikling/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/integrasjoner",
+      "to": "/nettsider/integrasjoner/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/integrasjoner/",
+      "to": "/nettsider/integrasjoner/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/kundechat",
+      "to": "/nettsider/kundechat/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/kundechat/",
+      "to": "/nettsider/kundechat/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/gdpr-og-cookievarsel",
+      "to": "/nettsider/gdpr-og-cookievarsel/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/gdpr-og-cookievarsel/",
+      "to": "/nettsider/gdpr-og-cookievarsel/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/radgivning",
+      "to": "/nettsider/radgivning/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/radgivning/",
+      "to": "/nettsider/radgivning/",
+      "status": "301"
+    }
+  ]
 }

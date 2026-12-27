@@ -58,7 +58,7 @@ const caseEntry = z.object({ _block: z.literal('case'), caseId: anchor }).strict
 const urlEntry = z.object({ ...cardDecorationFields, _block: z.literal('url'), href: safeHref, title: text, summary: z.string().default(''), label: z.string().default('Les mer') }).strict();
 const manualEntry = z.discriminatedUnion('_block', [pageEntry, caseEntry, urlEntry]);
 export const pageListSchema = z.preprocess(projectCmsLinks, z.object({
-  source: z.enum(['articles', 'pages', 'cases']).default('articles'),
+  source: z.enum(['articles', 'pages', 'serviceSubpages', 'cases']).default('articles'),
   mode: z.enum(['automatic', 'manual']).default('automatic'),
   currentService: z.boolean().optional(),
   sort: z.enum(['editorial', 'title']).default('editorial'),
@@ -218,10 +218,12 @@ export function resolvePageList(input: unknown, pages: readonly BuilderPage[], c
   if (cfg.source === 'cases') return [...availableCases.values()].sort((a,b) => collator.compare(a.title,b.title)).slice(0,cfg.limit);
   // Keep source:"pages" in stored CMS JSON. Product landing pages can use kind:service.
   // Index/article pages must not appear in the automatic services/products source.
+  const servicePrefix = serviceSlug ? serviceSlug + '/' : undefined;
   const candidates = pages.filter(p => p.listing?.visible !== false &&
     (cfg.source === 'articles'
       ? p.kind === 'article' && (!cfg.currentService || matchesArticleService(p.article, serviceSlug))
-      : p.kind === 'service'));
+      : p.kind === 'service' && (cfg.source !== 'serviceSubpages' ||
+        (servicePrefix && p.slug.startsWith(servicePrefix) && !p.slug.slice(servicePrefix.length).includes('/')))));
   const sorted = [...candidates].sort((a,b) => {
     if (cfg.sort === 'editorial') {
       const ax = a.listing?.order ?? Infinity, bx = b.listing?.order ?? Infinity;
