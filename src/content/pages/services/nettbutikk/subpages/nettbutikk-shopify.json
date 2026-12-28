@@ -1,0 +1,46 @@
+{
+  "slug": "nettbutikk/shopify",
+  "kind": "service",
+  "seo": {
+    "title": "Shopify | Medon",
+    "description": "Bygg eller videreutvikle en Shopify-butikk med produktkatalog, design og bestillingsflyt tilpasset det dere selger."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Shopify",
+    "support": "Bygg eller videreutvikle en Shopify-butikk med produktkatalog, design og bestillingsflyt tilpasset det dere selger.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om nettbutikken",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Shopify",
+    "summary": "Bygg eller videreutvikle en Shopify-butikk med produktkatalog, design og bestillingsflyt tilpasset det dere selger.",
+    "label": "Les om Shopify",
+    "order": 10,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Få butikken klar for en vanlig arbeidsdag",
+      "body": [
+        "Vi går gjennom hvordan sortimentet skal vises, hvilke produktvalg kundene trenger og hvordan dere vil håndtere bestillinger.",
+        "Det gir oss et grunnlag for å velge og tilpasse tema, sette opp butikken og vurdere hvilke tilleggsfunksjoner dere trenger."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettbutikktjenester",
+          "href": "/nettbutikk/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

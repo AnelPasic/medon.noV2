@@ -1941,17 +1941,17 @@ content:
           - *serviceAdvanced
 
   - name: nettbutikkServiceGroup
-    label: Nettbutikk og e-handel
+    label: Nettbutikk
     type: group
     items:
       - name: nettbutikkServiceMain
         label: Hovedside
         type: file
-        path: src/content/pages/services/tjenester/nettbutikk/index.json
+        path: src/content/pages/services/nettbutikk/index.json
         format: json
         operations: { create: true, rename: false, delete: false }
         fields:
-          - { name: slug, label: Page URL slug, type: string, required: true, default: tjenester/nettbutikk, pattern: "^tjenester/nettbutikk$" }
+          - { name: slug, label: Page URL slug, type: string, required: true, default: nettbutikk, pattern: "^nettbutikk$" }
           - *rootSeo
           - *rootHero
           - *serviceSections
@@ -1962,7 +1962,7 @@ content:
       - name: nettbutikkServiceSubpages
         label: Undersider
         type: collection
-        path: src/content/pages/services/tjenester/nettbutikk/subpages
+        path: src/content/pages/services/nettbutikk/subpages
         format: json
         subfolders: false
         filename: { template: "{fields.slug}.json", field: false }
@@ -1974,8 +1974,8 @@ content:
             type: string
             required: true
             pattern:
-              regex: "^tjenester/nettbutikk/[a-z0-9]+(?:-[a-z0-9]+)*$"
-              message: "Use tjenester/nettbutikk/page-name with lowercase letters, numbers and hyphens."
+              regex: "^nettbutikk/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use nettbutikk/page-name with lowercase letters, numbers and hyphens."
           - *rootSeo
           - *rootHero
           - *serviceSections

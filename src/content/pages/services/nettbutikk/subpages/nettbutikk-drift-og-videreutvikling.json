@@ -1,0 +1,46 @@
+{
+  "slug": "nettbutikk/drift-og-videreutvikling",
+  "kind": "service",
+  "seo": {
+    "title": "Drift og videreutvikling | Medon",
+    "description": "Få hjelp med oppdateringer, feilretting og forbedringer etter at nettbutikken er lansert."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Drift og videreutvikling",
+    "support": "Få hjelp med oppdateringer, feilretting og forbedringer etter at nettbutikken er lansert.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om nettbutikken",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Drift og videreutvikling",
+    "summary": "Få hjelp med oppdateringer, feilretting og forbedringer etter at nettbutikken er lansert.",
+    "label": "Les om drift og videreutvikling",
+    "order": 70,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Hold butikken i gang mens dere forbedrer den",
+      "body": [
+        "Vi går gjennom hva som trenger jevnlig oppfølging i løsningen deres, for eksempel oppdateringer, overvåking og sikkerhetskopi.",
+        "Når det dukker opp nye behov, kan vi også hjelpe med å prioritere endringer i produktflyt, bestilling og integrasjoner."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettbutikktjenester",
+          "href": "/nettbutikk/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

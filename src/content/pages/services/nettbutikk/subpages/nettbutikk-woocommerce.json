@@ -1,0 +1,46 @@
+{
+  "slug": "nettbutikk/woocommerce",
+  "kind": "service",
+  "seo": {
+    "title": "WooCommerce | Medon",
+    "description": "Legg nettbutikk til en WordPress-side eller forbedre en WooCommerce-butikk dere allerede driver."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "WooCommerce",
+    "support": "Legg nettbutikk til en WordPress-side eller forbedre en WooCommerce-butikk dere allerede driver.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om nettbutikken",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "WooCommerce",
+    "summary": "Legg nettbutikk til en WordPress-side eller forbedre en WooCommerce-butikk dere allerede driver.",
+    "label": "Les om WooCommerce",
+    "order": 20,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Se hva dere kan bygge videre på",
+      "body": [
+        "Har dere en WordPress-side dere bruker aktivt, kan vi vurdere om nettbutikken bør bygges på samme løsning.",
+        "Vi ser på hvordan produkter, innhold og bestillinger skal håndteres, og hvilke utvidelser som må fungere sammen i hverdagen."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettbutikktjenester",
+          "href": "/nettbutikk/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

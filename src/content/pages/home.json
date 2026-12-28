@@ -38,7 +38,7 @@
       "_block": "content",
       "id": "introduksjon",
       "heading": "Dette leverer vi",
-      "body": "Vi bygger nettsider og hjelper kundene med å finne dere.",
+      "body": "Vi bygger nettsider og nettbutikker og hjelper kundene med å finne dere.",
       "links": [
         {
           "label": "Nettsider",
@@ -47,6 +47,10 @@
         {
           "label": "Synlighet",
           "href": "/synlighet/"
+        },
+        {
+          "label": "Nettbutikk",
+          "href": "/nettbutikk/"
         }
       ],
       "visibility": "visible"

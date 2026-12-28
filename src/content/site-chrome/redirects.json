@@ -119,6 +119,16 @@
       "from": "/chatgpt-ads/",
       "to": "/synlighet/chatgpt-ads/",
       "status": "301"
+    },
+    {
+      "from": "/tjenester/nettbutikk",
+      "to": "/nettbutikk/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/nettbutikk/",
+      "to": "/nettbutikk/",
+      "status": "301"
     }
   ]
 }

@@ -72,6 +72,43 @@
       ]
     },
     {
+      "kind": "dropdown",
+      "id": "nettbutikk",
+      "label": "Nettbutikk",
+      "href": "/nettbutikk/",
+      "toggleLabel": "Vis nettbutikktjenester",
+      "links": [
+        {
+          "label": "Shopify",
+          "href": "/nettbutikk/shopify/"
+        },
+        {
+          "label": "WooCommerce",
+          "href": "/nettbutikk/woocommerce/"
+        },
+        {
+          "label": "Skreddersydd nettbutikk",
+          "href": "/nettbutikk/skreddersydd-nettbutikk/"
+        },
+        {
+          "label": "Flytte nettbutikk",
+          "href": "/nettbutikk/flytte-nettbutikk/"
+        },
+        {
+          "label": "Betaling og frakt",
+          "href": "/nettbutikk/betaling-og-frakt/"
+        },
+        {
+          "label": "Integrasjoner for nettbutikk",
+          "href": "/nettbutikk/integrasjoner/"
+        },
+        {
+          "label": "Drift og videreutvikling",
+          "href": "/nettbutikk/drift-og-videreutvikling/"
+        }
+      ]
+    },
+    {
       "kind": "mega",
       "id": "tjenester",
       "label": "Tjenester",
@@ -132,23 +169,6 @@
           "href": "/kontakt/"
         }
       }
-    },
-    {
-      "kind": "dropdown",
-      "id": "tjenester2",
-      "label": "Tjenester2",
-      "href": "/tjeneste/",
-      "toggleLabel": "Vis Tjenester2",
-      "links": [
-        {
-          "label": "Eksempeltjeneste",
-          "href": "/tjeneste/"
-        },
-        {
-          "label": "Tilbud",
-          "href": "/priser/"
-        }
-      ]
     },
     {
       "kind": "link",

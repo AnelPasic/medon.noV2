@@ -1,0 +1,46 @@
+{
+  "slug": "nettbutikk/skreddersydd-nettbutikk",
+  "kind": "service",
+  "seo": {
+    "title": "Skreddersydd nettbutikk | Medon",
+    "description": "Bygg en nettbutikk rundt kravene deres til produktvalg, bestilling og samspill med andre systemer."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Skreddersydd nettbutikk",
+    "support": "Bygg en nettbutikk rundt kravene deres til produktvalg, bestilling og samspill med andre systemer.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om nettbutikken",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Skreddersydd nettbutikk",
+    "summary": "Bygg en nettbutikk rundt kravene deres til produktvalg, bestilling og samspill med andre systemer.",
+    "label": "Les om skreddersydd nettbutikk",
+    "order": 30,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Ta utgangspunkt i det som er spesielt med salget deres",
+      "body": [
+        "Kanskje kunden må konfigurere et produkt før bestilling, eller dere må hente varer og lagerstatus fra flere systemer. Slike krav avgjør hvor mye som må bygges spesielt for dere.",
+        "Vi kartlegger bestillingsløpet og avklarer hvilke funksjoner leveransen trenger. Da vet dere bedre hva som skal bygges før utviklingen starter."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettbutikktjenester",
+          "href": "/nettbutikk/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

@@ -19,7 +19,7 @@ const old=[
 test('CONTENT-06: each service area owns its main page and subpages',()=>{
  const groups=cms.content.filter(entry=>entry.name.endsWith('ServiceGroup'));
  assert.deepEqual(groups.map(group=>group.label),[
-  'Nettsider','Synlighet','Nettbutikk og e-handel','Markedsføring','Optimalisering'
+  'Nettsider','Synlighet','Nettbutikk','Markedsføring','Optimalisering'
  ]);
  for(const group of groups){
   assert.equal(group.type,'group');

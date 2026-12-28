@@ -1,0 +1,52 @@
+{
+  "slug": "nettbutikk",
+  "kind": "service",
+  "seo": {
+    "title": "Nettbutikk og e-handel | Medon",
+    "description": "Medon hjelper dere å bygge, flytte eller videreutvikle nettbutikk. Vi jobber med Shopify, WooCommerce og skreddersydde løsninger."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Nettbutikk og e-handel",
+    "support": "Vi hjelper dere å bygge eller forbedre en nettbutikk som er enkel å handle i og enkel å drive.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om nettbutikken",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Nettbutikk",
+    "summary": "Få hjelp med plattformvalg, bygging eller videreutvikling av nettbutikken.",
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "pageList",
+      "id": "nettbutikktjenester",
+      "heading": "Hva trenger dere hjelp med?",
+      "visibility": "visible",
+      "pageList": {
+        "source": "serviceSubpages",
+        "mode": "automatic",
+        "sort": "editorial",
+        "limit": 12,
+        "layout": "cards",
+        "columns": 3
+      }
+    },
+    {
+      "_block": "content",
+      "id": "velg-riktig-plattform",
+      "heading": "La butikkhverdagen styre plattformvalget",
+      "visibility": "visible",
+      "body": [
+        "Start med hvordan dere selger i dag. Hvor ofte endres sortimentet? Hvem pakker ordrene? Skal nettbutikken dele lager med en fysisk butikk?",
+        "Svarene viser hva løsningen må håndtere. Vi bruker dem til å vurdere Shopify, WooCommerce eller en butikk som bygges rundt kravene deres."
+      ]
+    }
+  ],
+  "faq": []
+}

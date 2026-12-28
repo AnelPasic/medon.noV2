@@ -1,0 +1,46 @@
+{
+  "slug": "nettbutikk/flytte-nettbutikk",
+  "kind": "service",
+  "seo": {
+    "title": "Flytte nettbutikk | Medon",
+    "description": "Planlegg overgangen til en ny nettbutikkløsning og få oversikt over hva som må flyttes, kobles opp og testes."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Flytte nettbutikk",
+    "support": "Planlegg overgangen til en ny nettbutikkløsning og få oversikt over hva som må flyttes, kobles opp og testes.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om nettbutikken",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Flytte nettbutikk",
+    "summary": "Planlegg overgangen til en ny nettbutikkløsning og få oversikt over hva som må flyttes, kobles opp og testes.",
+    "label": "Les om flytte nettbutikk",
+    "order": 40,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Bestem hva som skal bli med over",
+      "body": [
+        "Vi kartlegger produkter, kategorier, bilder og nettadresser før vi planlegger flyttingen. Samtidig går vi gjennom hvilke koblinger til lager, frakt og regnskap som må virke fra første dag.",
+        "Før byttet tester vi et vanlig kjøpsløp i den nye butikken og sjekker at viktige gamle lenker fører kundene til riktig sted."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettbutikktjenester",
+          "href": "/nettbutikk/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

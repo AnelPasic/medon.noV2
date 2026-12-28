@@ -1,0 +1,46 @@
+{
+  "slug": "nettbutikk/betaling-og-frakt",
+  "kind": "service",
+  "seo": {
+    "title": "Betaling og frakt | Medon",
+    "description": "Sett opp betalings- og leveringsvalg som er lette å forstå når kunden kommer til kassen."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Betaling og frakt",
+    "support": "Sett opp betalings- og leveringsvalg som er lette å forstå når kunden kommer til kassen.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om nettbutikken",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Betaling og frakt",
+    "summary": "Sett opp betalings- og leveringsvalg som er lette å forstå når kunden kommer til kassen.",
+    "label": "Les om betaling og frakt",
+    "order": 50,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Vis kunden hva kjøpet faktisk koster",
+      "body": [
+        "Vi ser på hvilke betalingsmåter og leveringsvalg som passer kundene deres. For frakt går vi gjennom priser, soner og forskjellen mellom sending og henting.",
+        "Så tester vi kjøpsløpet med representative bestillinger, slik at leveringsvalg og totalsum vises der kunden trenger dem."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettbutikktjenester",
+          "href": "/nettbutikk/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

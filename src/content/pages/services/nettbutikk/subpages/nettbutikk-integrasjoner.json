@@ -1,0 +1,46 @@
+{
+  "slug": "nettbutikk/integrasjoner",
+  "kind": "service",
+  "seo": {
+    "title": "Integrasjoner for nettbutikk | Medon",
+    "description": "Koble nettbutikken til lager, regnskap eller fysisk butikk, slik at ordre og lagerstatus kan oppdateres der de trengs."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Integrasjoner for nettbutikk",
+    "support": "Koble nettbutikken til lager, regnskap eller fysisk butikk, slik at ordre og lagerstatus kan oppdateres der de trengs.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om nettbutikken",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Integrasjoner for nettbutikk",
+    "summary": "Koble nettbutikken til lager, regnskap eller fysisk butikk, slik at ordre og lagerstatus kan oppdateres der de trengs.",
+    "label": "Les om integrasjoner for nettbutikk",
+    "order": 60,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Følg bestillingen etter at den er lagt inn",
+      "body": [
+        "Vi ser på hvor produktdata, lagerstatus og ordre skal oppdateres, og hvilke systemer som trenger å få endringene videre.",
+        "Når flyten er avklart, kan vi sette opp koblingen og teste hva som skjer med en ordre fra nettbutikken til de andre systemene."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle nettbutikktjenester",
+          "href": "/nettbutikk/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}
