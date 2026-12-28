@@ -1,0 +1,46 @@
+{
+  "slug": "synlighet/google-ads",
+  "kind": "service",
+  "seo": {
+    "title": "Google Ads | Medon",
+    "description": "Nå kunder som søker etter det du tilbyr, og se hvilke kampanjer som fører til henvendelser og salg."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Google Ads",
+    "support": "Nå kunder som søker etter det du tilbyr, og se hvilke kampanjer som fører til henvendelser og salg.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om Google Ads",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Google Ads",
+    "summary": "Nå kunder som søker etter det du tilbyr, og se hvilke kampanjer som fører til henvendelser og salg.",
+    "label": "Les om Google Ads",
+    "order": 40,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Fra søk til henvendelse",
+      "body": [
+        "Vi går gjennom hvilke søk annonsene vises på, hvilket budskap kunden ser og hvilken side de lander på etter klikket.",
+        "Så sjekker vi om målingen fanger opp handlingene dere faktisk bryr dere om, som en kvalifisert henvendelse eller et kjøp."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle synlighetstjenester",
+          "href": "/synlighet/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

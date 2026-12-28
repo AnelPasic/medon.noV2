@@ -1,0 +1,46 @@
+{
+  "slug": "synlighet/seo",
+  "kind": "service",
+  "seo": {
+    "title": "SEO | Medon",
+    "description": "Gjør det enklere for kunder å finne de riktige sidene dine når de søker etter det du tilbyr."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "SEO",
+    "support": "Gjør det enklere for kunder å finne de riktige sidene dine når de søker etter det du tilbyr.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om SEO",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "SEO",
+    "summary": "Gjør det enklere for kunder å finne de riktige sidene dine når de søker etter det du tilbyr.",
+    "label": "Les om SEO",
+    "order": 10,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Finn ut hvor nettsiden mister synlighet",
+      "body": [
+        "Vi ser på hva kundene søker etter, hvilke sider som allerede får besøk og hvilke sider som mangler et godt svar.",
+        "Derfra prioriterer vi tekniske feil, internlenker og innhold ut fra hva som kan gjøre størst forskjell for sidene som betyr mest."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle synlighetstjenester",
+          "href": "/synlighet/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

@@ -38,11 +38,15 @@
       "_block": "content",
       "id": "introduksjon",
       "heading": "Dette leverer vi",
-      "body": "Vi hjelper dere å bygge en ny nettside eller forbedre den dere har.",
+      "body": "Vi bygger nettsider og hjelper kundene med å finne dere.",
       "links": [
         {
           "label": "Nettsider",
           "href": "/nettsider/"
+        },
+        {
+          "label": "Synlighet",
+          "href": "/synlighet/"
         }
       ],
       "visibility": "visible"

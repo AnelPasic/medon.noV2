@@ -43,6 +43,35 @@
       ]
     },
     {
+      "kind": "dropdown",
+      "id": "synlighet",
+      "label": "Synlighet",
+      "href": "/synlighet/",
+      "toggleLabel": "Vis synlighetstjenester",
+      "links": [
+        {
+          "label": "SEO",
+          "href": "/synlighet/seo/"
+        },
+        {
+          "label": "Lokal SEO",
+          "href": "/synlighet/lokal-seo/"
+        },
+        {
+          "label": "AI-synlighet",
+          "href": "/synlighet/ai-synlighet/"
+        },
+        {
+          "label": "Google Ads",
+          "href": "/synlighet/google-ads/"
+        },
+        {
+          "label": "ChatGPT Ads",
+          "href": "/synlighet/chatgpt-ads/"
+        }
+      ]
+    },
+    {
       "kind": "mega",
       "id": "tjenester",
       "label": "Tjenester",

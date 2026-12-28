@@ -1,0 +1,46 @@
+{
+  "slug": "synlighet/ai-synlighet",
+  "kind": "service",
+  "seo": {
+    "title": "AI-synlighet | Medon",
+    "description": "Gjør det tydeligere for AI-tjenester hva dere tilbyr, hvem dere hjelper og hva svarene kan bygge på."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "AI-synlighet",
+    "support": "Gjør det tydeligere for AI-tjenester hva dere tilbyr, hvem dere hjelper og hva svarene kan bygge på.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om AI-synlighet",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "AI-synlighet",
+    "summary": "Gjør det tydeligere for AI-tjenester hva dere tilbyr, hvem dere hjelper og hva svarene kan bygge på.",
+    "label": "Les om AI-synlighet",
+    "order": 30,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Svar på spørsmålene kundene allerede stiller",
+      "body": [
+        "Vi tar utgangspunkt i spørsmål folk stiller når de sammenligner leverandører og løsninger. Så ser vi om nettsiden gir et konkret svar som er lett å finne og vise til.",
+        "Tydelige tjenestesider, faglige forklaringer og dokumenterte eksempler gir bedre grunnlag for å forstå hva dere kan hjelpe med."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle synlighetstjenester",
+          "href": "/synlighet/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

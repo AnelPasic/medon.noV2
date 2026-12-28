@@ -1896,18 +1896,18 @@ content:
           - *serviceKind
           - *serviceAdvanced
 
-  - name: googleAdsServiceGroup
-    label: Google Ads
+  - name: synlighetServiceGroup
+    label: Synlighet
     type: group
     items:
-      - name: googleAdsServiceMain
+      - name: synlighetServiceMain
         label: Hovedside
         type: file
-        path: src/content/pages/services/google-ads/index.json
+        path: src/content/pages/services/synlighet/index.json
         format: json
         operations: { create: true, rename: false, delete: false }
         fields:
-          - { name: slug, label: Page URL slug, type: string, required: true, default: google-ads, pattern: "^google-ads$" }
+          - { name: slug, label: Page URL slug, type: string, required: true, default: synlighet, pattern: "^synlighet$" }
           - *rootSeo
           - *rootHero
           - *serviceSections
@@ -1915,10 +1915,10 @@ content:
           - *serviceListing
           - *serviceKind
           - *serviceAdvanced
-      - name: googleAdsServiceSubpages
+      - name: synlighetServiceSubpages
         label: Undersider
         type: collection
-        path: src/content/pages/services/google-ads/subpages
+        path: src/content/pages/services/synlighet/subpages
         format: json
         subfolders: false
         filename: { template: "{fields.slug}.json", field: false }
@@ -1930,52 +1930,8 @@ content:
             type: string
             required: true
             pattern:
-              regex: "^google-ads/[a-z0-9]+(?:-[a-z0-9]+)*$"
-              message: "Use google-ads/page-name with lowercase letters, numbers and hyphens."
-          - *rootSeo
-          - *rootHero
-          - *serviceSections
-          - *serviceFaq
-          - *serviceListing
-          - *serviceKind
-          - *serviceAdvanced
-
-  - name: chatgptAdsServiceGroup
-    label: ChatGPT Ads
-    type: group
-    items:
-      - name: chatgptAdsServiceMain
-        label: Hovedside
-        type: file
-        path: src/content/pages/services/chatgpt-ads/index.json
-        format: json
-        operations: { create: true, rename: false, delete: false }
-        fields:
-          - { name: slug, label: Page URL slug, type: string, required: true, default: chatgpt-ads, pattern: "^chatgpt-ads$" }
-          - *rootSeo
-          - *rootHero
-          - *serviceSections
-          - *serviceFaq
-          - *serviceListing
-          - *serviceKind
-          - *serviceAdvanced
-      - name: chatgptAdsServiceSubpages
-        label: Undersider
-        type: collection
-        path: src/content/pages/services/chatgpt-ads/subpages
-        format: json
-        subfolders: false
-        filename: { template: "{fields.slug}.json", field: false }
-        operations: { create: true, rename: false, delete: true }
-        view: *serviceSubpageView
-        fields:
-          - name: slug
-            label: Page URL slug
-            type: string
-            required: true
-            pattern:
-              regex: "^chatgpt-ads/[a-z0-9]+(?:-[a-z0-9]+)*$"
-              message: "Use chatgpt-ads/page-name with lowercase letters, numbers and hyphens."
+              regex: "^synlighet/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use synlighet/page-name with lowercase letters, numbers and hyphens."
           - *rootSeo
           - *rootHero
           - *serviceSections
@@ -2072,11 +2028,11 @@ content:
           - *serviceKind
           - *serviceAdvanced
 
-  - name: seoServiceGroup
-    label: SEO og optimalisering
+  - name: optimaliseringServiceGroup
+    label: Optimalisering
     type: group
     items:
-      - name: seoServiceMain
+      - name: optimaliseringServiceMain
         label: Hovedside
         type: file
         path: src/content/pages/services/tjenester/optimalisering/index.json
@@ -2091,7 +2047,7 @@ content:
           - *serviceListing
           - *serviceKind
           - *serviceAdvanced
-      - name: seoServiceSubpages
+      - name: optimaliseringServiceSubpages
         label: Undersider
         type: collection
         path: src/content/pages/services/tjenester/optimalisering/subpages

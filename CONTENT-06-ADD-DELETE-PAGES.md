@@ -10,4 +10,4 @@ Bruk **Innsikt → Artikler** for å opprette, redigere og slette artikler. Arti
 
 Automatiske innholdslister finner nye tjenestesider ved neste bygg. Bruk **Manuell URL** når du vil velge en ny tjenesteside eksplisitt.
 
-På hovedsiden for **Nettsider** henter innholdslisten synlige undersider direkte under `/nettsider/`. Nedtrekksmenyen redigeres i **Globale Elementer → Toppmeny**.
+Hovedsidene for **Nettsider** og **Synlighet** henter synlige undersider direkte under tjenestens URL. Nedtrekksmenyene redigeres i **Globale Elementer → Toppmeny**.

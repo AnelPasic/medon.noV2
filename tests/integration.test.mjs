@@ -41,7 +41,7 @@ test('native CMS exposes the one shared editorial hierarchy across all pages', (
   assert.deepEqual(articles?.operations,{create:true,rename:false,delete:true});
   const demo=cms.content.find(x=>x.name==='serviceGroup')?.items?.[0];
   const services=cms.content.filter(entry=>entry.name.endsWith('ServiceGroup')).flatMap(entry=>entry.items);
-  assert.equal(services.length,12);
+  assert.equal(services.length,10);
   const standardPageFields=['slug','seo','hero','sections','faq','listing','kind','advanced'];
   for(const entry of entries){
     assert.ok(existsSync(join(root,entry.path)),entry.path);
@@ -80,19 +80,26 @@ test('PageList pages source retains legacy key but shows only services and produ
   assert.deepEqual(resolvePageList({...saved,mode:'manual',entries:[{_block:'page',slug:'innsikt/artikkel'},{_block:'page',slug:'oversikt'}]},available).map(x=>x.slug),['innsikt/artikkel','oversikt']);
 });
 
-test('Nettsider lists its direct service pages in the same order as the submenu', () => {
-  const parent=pages.find(page=>page.slug==='nettsider');
-  const list=parent.sections.find(section=>section._block==='pageList').pageList;
-  const unrelated=builderPageSchema.parse({...service,slug:'nettsider-prosjekter/webdesign'});
-  const grandchild=builderPageSchema.parse({...service,slug:'nettsider/webdesign/eksempel'});
-  const hidden=builderPageSchema.parse({...service,slug:'nettsider/skjult',listing:{visible:false}});
-  const candidates=[...pages,unrelated,grandchild,hidden];
-  const topLevel=chrome.navigation[0];
-  assert.equal(topLevel.href,'/nettsider/');
-  assert.equal(topLevel.kind,'dropdown');
-  assert.equal(topLevel.links.length,6);
-  assert.deepEqual(resolvePageList(list,candidates,[],parent.slug).map(item=>item.href),topLevel.links.map(link=>link.href));
-  assert.deepEqual(resolvePageList(list,candidates),[]);
+test('Service overviews list their direct subpages in the same order as their submenus', () => {
+  const groups = [
+    ['nettsider',['webdesign','webutvikling','integrasjoner','kundechat','gdpr-og-cookievarsel','radgivning']],
+    ['synlighet',['seo','lokal-seo','ai-synlighet','google-ads','chatgpt-ads']],
+  ];
+  for(const [index,[slug,subpages]] of groups.entries()){
+    const parent=pages.find(page=>page.slug===slug);
+    const list=parent.sections.find(section=>section._block==='pageList').pageList;
+    const unrelated=builderPageSchema.parse({...service,slug:slug+'-prosjekter/eksempel'});
+    const grandchild=builderPageSchema.parse({...service,slug:slug+'/'+subpages[0]+'/eksempel'});
+    const hidden=builderPageSchema.parse({...service,slug:slug+'/skjult',listing:{visible:false}});
+    const candidates=[...pages,unrelated,grandchild,hidden];
+    const topLevel=chrome.navigation[index];
+    const expected=subpages.map(subpage=>publicPath(slug+'/'+subpage));
+    assert.equal(topLevel.href,publicPath(slug));
+    assert.equal(topLevel.kind,'dropdown');
+    assert.deepEqual(topLevel.links.map(link=>link.href),expected);
+    assert.deepEqual(resolvePageList(list,candidates,[],slug).map(item=>item.href),expected);
+    assert.deepEqual(resolvePageList(list,candidates),[]);
+  }
 });
 
 test('neutral navigation routes exist and search/languages are not fake', () => {

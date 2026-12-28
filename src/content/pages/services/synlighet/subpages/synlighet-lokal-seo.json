@@ -1,0 +1,46 @@
+{
+  "slug": "synlighet/lokal-seo",
+  "kind": "service",
+  "seo": {
+    "title": "Lokal SEO | Medon",
+    "description": "Gjør det enklere for kunder i nærheten å finne bedriften din i Google Maps og lokale søk."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Lokal SEO",
+    "support": "Gjør det enklere for kunder i nærheten å finne bedriften din i Google Maps og lokale søk.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om Lokal SEO",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Lokal SEO",
+    "summary": "Gjør det enklere for kunder i nærheten å finne bedriften din i Google Maps og lokale søk.",
+    "label": "Les om Lokal SEO",
+    "order": 20,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Gjør det lett å finne riktig sted",
+      "body": [
+        "Vi går gjennom Google-bedriftsprofilen og nettsiden for å se om kunder finner riktige åpningstider, kontaktopplysninger og tjenester.",
+        "Har dere flere steder, ser vi på hvilke opplysninger som bør være felles, og hva kunden trenger å vite om hvert sted."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle synlighetstjenester",
+          "href": "/synlighet/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

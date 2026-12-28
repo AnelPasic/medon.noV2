@@ -1,0 +1,46 @@
+{
+  "slug": "synlighet/chatgpt-ads",
+  "kind": "service",
+  "seo": {
+    "title": "ChatGPT Ads | Medon",
+    "description": "Vurder om annonser i ChatGPT passer tilbudet deres, og hva dere bør klargjøre før en test."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "ChatGPT Ads",
+    "support": "Vurder om annonser i ChatGPT passer tilbudet deres, og hva dere bør klargjøre før en test.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om ChatGPT Ads",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "ChatGPT Ads",
+    "summary": "Vurder om annonser i ChatGPT passer tilbudet deres, og hva dere bør klargjøre før en test.",
+    "label": "Les om ChatGPT Ads",
+    "order": 50,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Start med spørsmålet kunden vil ha svar på",
+      "body": [
+        "Vi ser på hvilke spørsmål kundene stiller før de velger en løsning, og om tilbudet deres passer inn i den typen samtale.",
+        "Deretter vurderer vi budskapet, landingssiden og hva som skal måles, slik at dere har et grunnlag for å avgjøre om en test er verdt budsjettet."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle synlighetstjenester",
+          "href": "/synlighet/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

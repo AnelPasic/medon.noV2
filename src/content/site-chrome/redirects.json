@@ -79,6 +79,46 @@
       "from": "/tjenester/radgivning/",
       "to": "/nettsider/radgivning/",
       "status": "301"
+    },
+    {
+      "from": "/tjenester/sokemotoroptimalisering",
+      "to": "/synlighet/seo/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/sokemotoroptimalisering/",
+      "to": "/synlighet/seo/",
+      "status": "301"
+    },
+    {
+      "from": "/google-ads",
+      "to": "/synlighet/google-ads/",
+      "status": "301"
+    },
+    {
+      "from": "/google-ads/",
+      "to": "/synlighet/google-ads/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/google-ads",
+      "to": "/synlighet/google-ads/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/google-ads/",
+      "to": "/synlighet/google-ads/",
+      "status": "301"
+    },
+    {
+      "from": "/chatgpt-ads",
+      "to": "/synlighet/chatgpt-ads/",
+      "status": "301"
+    },
+    {
+      "from": "/chatgpt-ads/",
+      "to": "/synlighet/chatgpt-ads/",
+      "status": "301"
     }
   ]
 }

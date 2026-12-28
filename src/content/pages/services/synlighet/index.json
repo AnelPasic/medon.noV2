@@ -1,0 +1,52 @@
+{
+  "slug": "synlighet",
+  "kind": "service",
+  "seo": {
+    "title": "Synlighet i søk, AI og annonser | Medon",
+    "description": "Medon hjelper dere å bli funnet i søk, kart og AI-svar, og å nå relevante kunder med Google Ads og ChatGPT Ads."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Synlighet",
+    "support": "Hjelp kundene å finne dere når de søker, sammenligner alternativer og vurderer hva de skal velge.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om synlighet",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Synlighet",
+    "summary": "Bli lettere å finne i søk og AI-svar, og nå kunder med relevante annonser.",
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "pageList",
+      "id": "synlighetstjenester",
+      "heading": "Hvor vil dere bli funnet?",
+      "visibility": "visible",
+      "pageList": {
+        "source": "serviceSubpages",
+        "mode": "automatic",
+        "sort": "editorial",
+        "limit": 12,
+        "layout": "cards",
+        "columns": 3
+      }
+    },
+    {
+      "_block": "content",
+      "id": "finn-riktig-kanal",
+      "heading": "Start der kundene leter",
+      "visibility": "visible",
+      "body": [
+        "En kunde som søker etter en leverandør i nærheten, trenger annen informasjon enn en som sammenligner løsninger i en AI-tjeneste.",
+        "Vi ser på hvor kundene leter, hvilke svar de trenger og hvordan dere kan måle om synligheten fører til relevante besøk og henvendelser."
+      ]
+    }
+  ],
+  "faq": []
+}
