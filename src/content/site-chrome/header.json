@@ -109,66 +109,33 @@
       ]
     },
     {
-      "kind": "mega",
-      "id": "tjenester",
-      "label": "Tjenester",
-      "href": "/tjeneste/",
-      "toggleLabel": "Vis tjenester",
-      "columns": [
+      "kind": "dropdown",
+      "id": "optimalisering",
+      "label": "Optimalisering",
+      "href": "/optimalisering/",
+      "toggleLabel": "Vis optimaliseringstjenester",
+      "links": [
         {
-          "heading": "TJENESTER",
-          "links": [
-            {
-              "label": "Eksempeltjeneste",
-              "href": "/tjeneste/",
-              "description": "Illustrasjon av en tjenesteside"
-            },
-            {
-              "label": "Tilbud",
-              "href": "/priser/",
-              "description": "Eksempel uten aktiverte kundepriser"
-            }
-          ]
+          "label": "Konvertering (CRO)",
+          "href": "/optimalisering/cro/"
         },
         {
-          "heading": "KOM I GANG",
-          "links": [
-            {
-              "label": "Kontakt",
-              "href": "/kontakt/",
-              "description": "Slik kan en kunde ta kontakt"
-            },
-            {
-              "label": "Om prosjektet",
-              "href": "/om/",
-              "description": "Hva nettstedstarteren inneholder"
-            }
-          ]
+          "label": "Landingssider",
+          "href": "/optimalisering/landingssider/"
         },
         {
-          "heading": "UTFORSK",
-          "links": [
-            {
-              "label": "Innsikt",
-              "href": "/innsikt/artikkel/",
-              "description": "Eksempel på et redigerbart innhold"
-            },
-            {
-              "label": "Forsiden",
-              "href": "/",
-              "description": "Tilbake til oversikten"
-            }
-          ]
+          "label": "Måling og analyse",
+          "href": "/optimalisering/maling-og-analyse/"
+        },
+        {
+          "label": "Hastighet og ytelse",
+          "href": "/optimalisering/hastighet-og-ytelse/"
+        },
+        {
+          "label": "A/B-testing",
+          "href": "/optimalisering/ab-testing/"
         }
-      ],
-      "promo": {
-        "heading": "Neste steg",
-        "body": "Denne prøvevisningen viser en redigerbar megameny. Ingen skjemaer er aktivert.",
-        "cta": {
-          "label": "Se kontakt",
-          "href": "/kontakt/"
-        }
-      }
+      ]
     },
     {
       "kind": "link",

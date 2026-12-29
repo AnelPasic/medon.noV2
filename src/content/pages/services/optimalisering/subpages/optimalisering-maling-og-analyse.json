@@ -1,0 +1,46 @@
+{
+  "slug": "optimalisering/maling-og-analyse",
+  "kind": "service",
+  "seo": {
+    "title": "Måling og analyse | Medon",
+    "description": "Få oversikt over hva folk gjør på nettsiden, og hvilke besøk som fører til henvendelser eller kjøp."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Måling og analyse",
+    "support": "Få oversikt over hva folk gjør på nettsiden, og hvilke besøk som fører til henvendelser eller kjøp.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om optimalisering",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Måling og analyse",
+    "summary": "Få oversikt over hva folk gjør på nettsiden, og hvilke besøk som fører til henvendelser eller kjøp.",
+    "label": "Les om måling og analyse",
+    "order": 30,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Mål det dere faktisk skal ta beslutninger om",
+      "body": [
+        "Vi avklarer hvilke handlinger som betyr noe for dere. Et sendt skjema, en telefonhenvendelse og et gjennomført kjøp forteller forskjellige ting.",
+        "Vi går gjennom målingen dere har, sjekker om de viktigste hendelsene blir registrert og bruker tallene til å finne hvilke sider som fortjener oppmerksomhet først."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle optimaliseringstjenester",
+          "href": "/optimalisering/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

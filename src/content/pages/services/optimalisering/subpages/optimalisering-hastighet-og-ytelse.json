@@ -1,0 +1,46 @@
+{
+  "slug": "optimalisering/hastighet-og-ytelse",
+  "kind": "service",
+  "seo": {
+    "title": "Hastighet og ytelse | Medon",
+    "description": "Finn ut hva som bremser nettsiden, og gjør de viktigste sidene raskere og mer stabile."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Hastighet og ytelse",
+    "support": "Finn ut hva som bremser nettsiden, og gjør de viktigste sidene raskere og mer stabile.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om optimalisering",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Hastighet og ytelse",
+    "summary": "Finn ut hva som bremser nettsiden, og gjør de viktigste sidene raskere og mer stabile.",
+    "label": "Les om hastighet og ytelse",
+    "order": 40,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Se hva kunden venter på",
+      "body": [
+        "Vi undersøker hva nettleseren må laste før kunden kan lese siden og bruke den. Det kan være store bilder, tunge skript eller innhold som flytter seg mens siden lastes.",
+        "Vi prioriterer tiltak på sidene kundene bruker mest, og måler på nytt etter endringene for å se hva som ble bedre."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle optimaliseringstjenester",
+          "href": "/optimalisering/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

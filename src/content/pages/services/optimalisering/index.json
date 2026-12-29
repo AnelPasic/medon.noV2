@@ -1,0 +1,52 @@
+{
+  "slug": "optimalisering",
+  "kind": "service",
+  "seo": {
+    "title": "Optimalisering av nettsider | Medon",
+    "description": "Få mer ut av trafikken dere allerede har med konverteringsoptimalisering, bedre landingssider, måling, raskere sider og testing."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Optimalisering av nettsider",
+    "support": "Gjør det enklere for folk som allerede besøker nettsiden å finne det de trenger, ta kontakt eller kjøpe.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om optimalisering",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Optimalisering",
+    "summary": "Få mer ut av trafikken dere allerede har.",
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "pageList",
+      "id": "optimaliseringstjenester",
+      "heading": "Hva vil dere forbedre?",
+      "visibility": "visible",
+      "pageList": {
+        "source": "serviceSubpages",
+        "mode": "automatic",
+        "sort": "editorial",
+        "limit": 12,
+        "layout": "cards",
+        "columns": 3
+      }
+    },
+    {
+      "_block": "content",
+      "id": "finn-riktig-tiltak",
+      "heading": "Start der kunden møter motstand",
+      "visibility": "visible",
+      "body": [
+        "Noen kunder finner tilbudet, men står fast i et skjema. Andre venter på at siden skal laste eller finner for lite informasjon til å ta neste steg.",
+        "Vi går gjennom nettsiden og de tallene dere allerede har. Så prioriterer vi det som er verdt å forbedre først og avtaler hvordan vi skal vurdere effekten."
+      ]
+    }
+  ],
+  "faq": []
+}

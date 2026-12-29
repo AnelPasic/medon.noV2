@@ -1,0 +1,46 @@
+{
+  "slug": "optimalisering/cro",
+  "kind": "service",
+  "seo": {
+    "title": "Konverteringsoptimalisering (CRO) | Medon",
+    "description": "Gjør veien fra besøk til henvendelse eller kjøp enklere for kundene."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "Konverteringsoptimalisering (CRO)",
+    "support": "Gjør veien fra besøk til henvendelse eller kjøp enklere for kundene.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om optimalisering",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "Konverteringsoptimalisering (CRO)",
+    "summary": "Gjør veien fra besøk til henvendelse eller kjøp enklere for kundene.",
+    "label": "Les om CRO",
+    "order": 10,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Finn ut hvor kundene stopper",
+      "body": [
+        "Vi går gjennom stegene fra første sidevisning til henvendelse eller kjøp. Vi ser blant annet på om tilbudet er tydelig, om neste steg er lett å finne, og hvor et skjema eller en bestilling blir vanskelig å fullføre.",
+        "Derfra prioriterer vi konkrete endringer. Det kan være å forenkle et skjema, flytte viktig informasjon eller gjøre det lettere å forstå hva som skjer etter at kunden trykker på knappen."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle optimaliseringstjenester",
+          "href": "/optimalisering/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

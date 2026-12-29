@@ -1984,6 +1984,50 @@ content:
           - *serviceKind
           - *serviceAdvanced
 
+  - name: optimaliseringServiceGroup
+    label: Optimalisering
+    type: group
+    items:
+      - name: optimaliseringServiceMain
+        label: Hovedside
+        type: file
+        path: src/content/pages/services/optimalisering/index.json
+        format: json
+        operations: { create: true, rename: false, delete: false }
+        fields:
+          - { name: slug, label: Page URL slug, type: string, required: true, default: optimalisering, pattern: "^optimalisering$" }
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+      - name: optimaliseringServiceSubpages
+        label: Undersider
+        type: collection
+        path: src/content/pages/services/optimalisering/subpages
+        format: json
+        subfolders: false
+        filename: { template: "{fields.slug}.json", field: false }
+        operations: { create: true, rename: false, delete: true }
+        view: *serviceSubpageView
+        fields:
+          - name: slug
+            label: Page URL slug
+            type: string
+            required: true
+            pattern:
+              regex: "^optimalisering/[a-z0-9]+(?:-[a-z0-9]+)*$"
+              message: "Use optimalisering/page-name with lowercase letters, numbers and hyphens."
+          - *rootSeo
+          - *rootHero
+          - *serviceSections
+          - *serviceFaq
+          - *serviceListing
+          - *serviceKind
+          - *serviceAdvanced
+
   - name: markedsforingServiceGroup
     label: Markedsføring
     type: group
@@ -2020,50 +2064,6 @@ content:
             pattern:
               regex: "^digital-markedsforing/[a-z0-9]+(?:-[a-z0-9]+)*$"
               message: "Use digital-markedsforing/page-name with lowercase letters, numbers and hyphens."
-          - *rootSeo
-          - *rootHero
-          - *serviceSections
-          - *serviceFaq
-          - *serviceListing
-          - *serviceKind
-          - *serviceAdvanced
-
-  - name: optimaliseringServiceGroup
-    label: Optimalisering
-    type: group
-    items:
-      - name: optimaliseringServiceMain
-        label: Hovedside
-        type: file
-        path: src/content/pages/services/tjenester/optimalisering/index.json
-        format: json
-        operations: { create: true, rename: false, delete: false }
-        fields:
-          - { name: slug, label: Page URL slug, type: string, required: true, default: tjenester/optimalisering, pattern: "^tjenester/optimalisering$" }
-          - *rootSeo
-          - *rootHero
-          - *serviceSections
-          - *serviceFaq
-          - *serviceListing
-          - *serviceKind
-          - *serviceAdvanced
-      - name: optimaliseringServiceSubpages
-        label: Undersider
-        type: collection
-        path: src/content/pages/services/tjenester/optimalisering/subpages
-        format: json
-        subfolders: false
-        filename: { template: "{fields.slug}.json", field: false }
-        operations: { create: true, rename: false, delete: true }
-        view: *serviceSubpageView
-        fields:
-          - name: slug
-            label: Page URL slug
-            type: string
-            required: true
-            pattern:
-              regex: "^tjenester/optimalisering/[a-z0-9]+(?:-[a-z0-9]+)*$"
-              message: "Use tjenester/optimalisering/page-name with lowercase letters, numbers and hyphens."
           - *rootSeo
           - *rootHero
           - *serviceSections

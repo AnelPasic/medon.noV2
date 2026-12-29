@@ -85,6 +85,7 @@ test('Service overviews list their direct subpages in the same order as their su
     ['nettsider',['webdesign','webutvikling','integrasjoner','kundechat','gdpr-og-cookievarsel','radgivning']],
     ['synlighet',['seo','lokal-seo','ai-synlighet','google-ads','chatgpt-ads']],
     ['nettbutikk',['shopify','woocommerce','skreddersydd-nettbutikk','flytte-nettbutikk','betaling-og-frakt','integrasjoner','drift-og-videreutvikling']],
+    ['optimalisering',['cro','landingssider','maling-og-analyse','hastighet-og-ytelse','ab-testing']],
   ];
   for(const [index,[slug,subpages]] of groups.entries()){
     const parent=pages.find(page=>page.slug===slug);

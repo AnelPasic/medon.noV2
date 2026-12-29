@@ -1,0 +1,46 @@
+{
+  "slug": "optimalisering/ab-testing",
+  "kind": "service",
+  "seo": {
+    "title": "A/B-testing | Medon",
+    "description": "Sammenlign to versjoner av en side eller et element for å se hvordan de påvirker det kunden gjør."
+  },
+  "hero": {
+    "layout": "centered-none",
+    "title": "A/B-testing",
+    "support": "Sammenlign to versjoner av en side eller et element for å se hvordan de påvirker det kunden gjør.",
+    "visual": {
+      "kind": "none"
+    },
+    "primaryCta": {
+      "label": "Ta kontakt om optimalisering",
+      "href": "/kontakt/"
+    }
+  },
+  "listing": {
+    "title": "A/B-testing",
+    "summary": "Sammenlign to versjoner av en side eller et element for å se hvordan de påvirker det kunden gjør.",
+    "label": "Les om A/B-testing",
+    "order": 50,
+    "visible": true
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "slik-kan-vi-hjelpe",
+      "heading": "Gi testen ett spørsmål å svare på",
+      "body": [
+        "Vi starter med en konkret antakelse, for eksempel at et kortere skjema gjør det enklere for flere å sende inn en henvendelse. Så bestemmer vi hva som skal måles før vi sammenligner versjonene.",
+        "Vi vurderer om dere har nok trafikk og hendelser til å få et resultat dere kan bruke. Ved lite trafikk kan en gjennomgang av siden og en enkel brukertest gi et bedre grunnlag for neste endring."
+      ],
+      "visibility": "visible",
+      "links": [
+        {
+          "label": "Se alle optimaliseringstjenester",
+          "href": "/optimalisering/"
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

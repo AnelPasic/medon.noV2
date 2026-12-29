@@ -129,6 +129,16 @@
       "from": "/tjenester/nettbutikk/",
       "to": "/nettbutikk/",
       "status": "301"
+    },
+    {
+      "from": "/tjenester/optimalisering",
+      "to": "/optimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/tjenester/optimalisering/",
+      "to": "/optimalisering/",
+      "status": "301"
     }
   ]
 }
