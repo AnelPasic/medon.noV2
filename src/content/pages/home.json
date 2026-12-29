@@ -1,70 +1,82 @@
 {
   "slug": "home",
-  "kind": "home",
   "seo": {
     "title": "Nettsider, synlighet, nettbutikk og optimalisering | Medon",
     "description": "Medon bygger nettsider og nettbutikker, hjelper kunder å finne dere og gjør det enklere for besøkende å ta kontakt eller kjøpe."
   },
   "hero": {
     "layout": "default",
+    "surface": "default",
+    "background": {
+      "kind": "svg",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1600\" height=\"750\" viewBox=\"0 0 1600 750\">\n  <!-- Medon brand gradients adapted from bghome.jpg. -->\n  <defs>\n    <linearGradient id=\"fade\" x2=\"0\" y2=\"1\">\n      <stop stop-color=\"white\"/>\n      <stop offset=\"1\" stop-color=\"white\" stop-opacity=\"0\"/>\n    </linearGradient>\n    <mask id=\"fade-out\"><rect width=\"1600\" height=\"750\" fill=\"url(#fade)\"/></mask>\n    <filter id=\"blur\" x=\"-50%\" y=\"-100%\" width=\"200%\" height=\"300%\"><feGaussianBlur stdDeviation=\"54\"/></filter>\n  </defs>\n  <g mask=\"url(#fade-out)\" fill=\"none\" stroke-linecap=\"round\" filter=\"url(#blur)\">\n    <path d=\"M125 15 L955 610\" stroke=\"#fc0098\" stroke-width=\"150\" opacity=\".38\"/>\n    <path d=\"M415 -5 L1140 645\" stroke=\"#19e198\" stroke-width=\"120\" opacity=\".33\"/>\n    <path d=\"M525 -95 L1195 540\" stroke=\"#197dfc\" stroke-width=\"115\" opacity=\".38\"/>\n    <path d=\"M850 -50 L1475 560\" stroke=\"#9800fc\" stroke-width=\"165\" opacity=\".34\"/>\n  </g>\n</svg>"
+    },
     "title": "SEO, Google Ads og nettsider som gir deg flere henvendelser og salg",
     "support": "Vi bygger nettsider og nettbutikker, hjelper kundene å finne dere og gjør det enklere for dem å ta kontakt eller kjøpe.",
     "primaryCta": {
       "label": "Finn riktig tjeneste",
       "href": "/#tjenester"
     },
+    "secondaryCta": {},
+    "highlights": [],
     "visual": {
       "kind": "image",
       "image": {
         "src": "/images/pages/medon-hero-forside.webp",
+        "kind": "photo",
         "alt": "",
-        "kind": "photo"
+        "positionX": 50,
+        "positionY": 50
       }
-    },
-    "background": {
-      "kind": "svg",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1600\" height=\"750\" viewBox=\"0 0 1600 750\">\n  <defs>\n    <linearGradient id=\"fade\" x2=\"0\" y2=\"1\">\n      <stop stop-color=\"white\"/>\n      <stop offset=\"1\" stop-color=\"white\" stop-opacity=\"0\"/>\n    </linearGradient>\n    <mask id=\"fade-out\"><rect width=\"1600\" height=\"750\" fill=\"url(#fade)\"/></mask>\n    <filter id=\"blur\" x=\"-50%\" y=\"-100%\" width=\"200%\" height=\"300%\"><feGaussianBlur stdDeviation=\"54\"/></filter>\n  </defs>\n  <g mask=\"url(#fade-out)\" fill=\"none\" stroke-linecap=\"round\" filter=\"url(#blur)\">\n    <path d=\"M125 15 L955 610\" stroke=\"#fc0098\" stroke-width=\"150\" opacity=\".38\"/>\n    <path d=\"M415 -5 L1140 645\" stroke=\"#19e198\" stroke-width=\"120\" opacity=\".33\"/>\n    <path d=\"M525 -95 L1195 540\" stroke=\"#197dfc\" stroke-width=\"115\" opacity=\".38\"/>\n    <path d=\"M850 -50 L1475 560\" stroke=\"#9800fc\" stroke-width=\"165\" opacity=\".34\"/>\n  </g>\n</svg>"
     }
   },
-  "listing": {
-    "visible": true
-  },
-  "faq": [],
   "sections": [
     {
-      "_block": "pageList",
       "id": "tjenester",
       "heading": "Hva trenger dere hjelp med?",
       "visibility": "visible",
+      "headingAlign": "default",
+      "surface": "default",
       "pageList": {
         "source": "pages",
+        "currentService": false,
         "mode": "manual",
+        "sort": "editorial",
+        "limit": 6,
         "layout": "cards",
         "columns": 2,
         "entries": [
           {
-            "_block": "page",
-            "slug": "nettsider"
+            "slug": "nettsider",
+            "_block": "page"
           },
           {
-            "_block": "page",
-            "slug": "synlighet"
+            "slug": "synlighet",
+            "_block": "page"
           },
           {
-            "_block": "page",
-            "slug": "nettbutikk"
+            "slug": "nettbutikk",
+            "_block": "page"
           },
           {
-            "_block": "page",
-            "slug": "optimalisering"
+            "slug": "optimalisering",
+            "_block": "page"
           }
         ]
-      }
+      },
+      "_block": "pageList"
     },
     {
-      "_block": "sharedContent",
       "entry": "kontakt-oss",
-      "visibility": "visible"
+      "visibility": "visible",
+      "_block": "sharedContent"
     }
-  ]
+  ],
+  "faq": [],
+  "listing": {
+    "visible": true,
+    "visual": []
+  },
+  "kind": "home",
+  "advanced": {}
 }
