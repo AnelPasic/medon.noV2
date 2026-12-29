@@ -6,11 +6,16 @@
     "description": "Medon hjelper bedrifter med å planlegge, bygge og videreutvikle nettsider som er enkle å bruke og oppdatere."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Nettsider og portaler",
     "support": "Vi hjelper dere å bygge en ny nettside eller forbedre den dere har.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om nettsiden",

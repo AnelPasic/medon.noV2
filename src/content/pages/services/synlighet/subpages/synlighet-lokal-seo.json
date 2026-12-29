@@ -6,11 +6,16 @@
     "description": "Gjør det enklere for kunder i nærheten å finne bedriften din i Google Maps og lokale søk."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Lokal SEO",
     "support": "Gjør det enklere for kunder i nærheten å finne bedriften din i Google Maps og lokale søk.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om Lokal SEO",

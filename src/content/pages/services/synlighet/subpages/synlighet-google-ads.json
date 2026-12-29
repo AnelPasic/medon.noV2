@@ -6,11 +6,16 @@
     "description": "Nå kunder som søker etter det du tilbyr, og se hvilke kampanjer som fører til henvendelser og salg."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Google Ads",
     "support": "Nå kunder som søker etter det du tilbyr, og se hvilke kampanjer som fører til henvendelser og salg.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-google-ads.webp",
+        "alt": "Google-annonser i et søkeresultat på mobil.",
+        "kind": "photo"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om Google Ads",

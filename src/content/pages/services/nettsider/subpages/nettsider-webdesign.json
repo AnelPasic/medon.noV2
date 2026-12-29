@@ -6,11 +6,16 @@
     "description": "Vi former strukturen og designet slik at folk finner det de leter etter på mobil og datamaskin."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Webdesign",
     "support": "Vi former strukturen og designet slik at folk finner det de leter etter på mobil og datamaskin.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om webdesign",

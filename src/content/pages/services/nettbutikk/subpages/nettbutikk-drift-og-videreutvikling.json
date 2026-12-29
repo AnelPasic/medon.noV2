@@ -6,11 +6,16 @@
     "description": "Få hjelp med oppdateringer, feilretting og forbedringer etter at nettbutikken er lansert."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Drift og videreutvikling",
     "support": "Få hjelp med oppdateringer, feilretting og forbedringer etter at nettbutikken er lansert.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om nettbutikken",

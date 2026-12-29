@@ -6,11 +6,16 @@
     "description": "Vi setter opp chat på nettsiden slik at besøkende kan få svar på spørsmål mens de er der."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Kundechat",
     "support": "Vi setter opp chat på nettsiden slik at besøkende kan få svar på spørsmål mens de er der.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om kundechat",

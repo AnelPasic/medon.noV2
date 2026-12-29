@@ -6,11 +6,16 @@
     "description": "Sett opp betalings- og leveringsvalg som er lette å forstå når kunden kommer til kassen."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Betaling og frakt",
     "support": "Sett opp betalings- og leveringsvalg som er lette å forstå når kunden kommer til kassen.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om nettbutikken",

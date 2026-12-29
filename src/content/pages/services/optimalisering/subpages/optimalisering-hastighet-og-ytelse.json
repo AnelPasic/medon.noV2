@@ -6,11 +6,16 @@
     "description": "Finn ut hva som bremser nettsiden, og gjør de viktigste sidene raskere og mer stabile."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Hastighet og ytelse",
     "support": "Finn ut hva som bremser nettsiden, og gjør de viktigste sidene raskere og mer stabile.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om optimalisering",

@@ -6,11 +6,16 @@
     "description": "Få mer ut av trafikken dere allerede har med konverteringsoptimalisering, bedre landingssider, måling, raskere sider og testing."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Optimalisering av nettsider",
     "support": "Gjør det enklere for folk som allerede besøker nettsiden å finne det de trenger, ta kontakt eller kjøpe.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om optimalisering",

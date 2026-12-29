@@ -6,11 +6,16 @@
     "description": "Planlegg overgangen til en ny nettbutikkløsning og få oversikt over hva som må flyttes, kobles opp og testes."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Flytte nettbutikk",
     "support": "Planlegg overgangen til en ny nettbutikkløsning og få oversikt over hva som må flyttes, kobles opp og testes.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om nettbutikken",

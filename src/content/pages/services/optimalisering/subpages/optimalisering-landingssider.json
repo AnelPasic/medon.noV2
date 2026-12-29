@@ -6,11 +6,16 @@
     "description": "Gi folk som kommer fra en annonse, et søk eller en kampanje, en side som svarer på det de kom for."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Landingssider",
     "support": "Gi folk som kommer fra en annonse, et søk eller en kampanje, en side som svarer på det de kom for.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om optimalisering",

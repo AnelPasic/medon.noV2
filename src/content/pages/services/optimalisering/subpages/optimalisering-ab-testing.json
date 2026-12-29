@@ -6,11 +6,16 @@
     "description": "Sammenlign to versjoner av en side eller et element for å se hvordan de påvirker det kunden gjør."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "A/B-testing",
     "support": "Sammenlign to versjoner av en side eller et element for å se hvordan de påvirker det kunden gjør.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om optimalisering",

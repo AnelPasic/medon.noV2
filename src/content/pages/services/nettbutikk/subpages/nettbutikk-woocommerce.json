@@ -6,11 +6,16 @@
     "description": "Legg nettbutikk til en WordPress-side eller forbedre en WooCommerce-butikk dere allerede driver."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "WooCommerce",
     "support": "Legg nettbutikk til en WordPress-side eller forbedre en WooCommerce-butikk dere allerede driver.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om nettbutikken",

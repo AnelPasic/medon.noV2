@@ -24,7 +24,7 @@
     "description": "Et nøytralt artikkelexempel om å avklare behov, sammenligne innhold og velge et nyttig neste steg."
   },
   "hero": {
-    "layout": "split-right",
+    "layout": "default",
     "title": "Hva bør du sjekke før du velger en tjeneste?",
     "support": "Start med behovet, sammenlign det som faktisk inngår, og finn riktig neste steg. Dette er en fiktiv eksempelartikkel.",
     "visual": {

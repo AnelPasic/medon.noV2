@@ -6,11 +6,16 @@
     "description": "Vi kobler nettsiden og andre systemer sammen, slik at dere slipper å registrere de samme opplysningene flere steder."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Integrasjoner",
     "support": "Vi kobler nettsiden og andre systemer sammen, slik at dere slipper å registrere de samme opplysningene flere steder.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om integrasjoner",

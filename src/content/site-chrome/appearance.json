@@ -4,6 +4,9 @@
     "article": "golden",
     "articleToc": "compact"
   },
+  "heroDefaults": {
+    "layout": "split-right"
+  },
   "showThemeSwitch": true,
   "themes": {
     "defaultMode": "light",

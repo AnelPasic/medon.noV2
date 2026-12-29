@@ -6,11 +6,16 @@
     "description": "Hva den tekniske nettstedstarteren består av."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Om denne demonstrasjonen",
     "support": "Innhold, farger, prisdata og eksempler er nøytrale og erstattes for hver kunde.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     }
   },
   "listing": {

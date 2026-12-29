@@ -16,7 +16,7 @@ test('appearance defaults survive composition and per-page serialized choices re
  page.hero.primaryCta={...page.hero.primaryCta,iconName:'arrow-right'};
  const parsed=builderPageSchema.parse(JSON.parse(JSON.stringify(page))),view=resolveHeroDefaults(parsed.hero,chrome.heroDefaults);
  assert.equal(view.layout,'split-left');assert.equal(view.surface,'secondary');assert.equal(view.primaryCta.iconName,'arrow-right');
- assert.equal(view.primaryCta.buttonStyle,'btn-accent');assert.deepEqual(view.visual,page.hero.visual);
+ assert.equal(view.primaryCta.buttonStyle,'btn-accent');assert.deepEqual(view.visual,parsed.hero.visual);
  assert.deepEqual(source('pages/home.json'),JSON.parse(original));
  assert.throws(()=>composeSiteChrome({...header,heroDefaults:defaults},footer,appearance));
  assert.throws(()=>composeSiteChrome(header,footer,{...appearance,heroDefaults:{primaryCta:{iconName:'not-a-phosphor-icon'}}}));

@@ -6,7 +6,7 @@
     "description": "Medon bygger nettsider og nettbutikker, hjelper kunder å finne dere og gjør det enklere for besøkende å ta kontakt eller kjøpe."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "SEO, Google Ads og nettsider som gir deg flere henvendelser og salg",
     "support": "Vi bygger nettsider og nettbutikker, hjelper kundene å finne dere og gjør det enklere for dem å ta kontakt eller kjøpe.",
     "primaryCta": {
@@ -14,7 +14,12 @@
       "href": "/#tjenester"
     },
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-forside.webp",
+        "alt": "",
+        "kind": "photo"
+      }
     }
   },
   "listing": {

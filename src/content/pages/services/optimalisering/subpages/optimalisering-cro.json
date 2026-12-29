@@ -6,11 +6,16 @@
     "description": "Gjør veien fra besøk til henvendelse eller kjøp enklere for kundene."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Konverteringsoptimalisering (CRO)",
     "support": "Gjør veien fra besøk til henvendelse eller kjøp enklere for kundene.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om optimalisering",

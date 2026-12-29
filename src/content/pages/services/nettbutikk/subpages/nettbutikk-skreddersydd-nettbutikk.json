@@ -6,11 +6,16 @@
     "description": "Bygg en nettbutikk rundt kravene deres til produktvalg, bestilling og samspill med andre systemer."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Skreddersydd nettbutikk",
     "support": "Bygg en nettbutikk rundt kravene deres til produktvalg, bestilling og samspill med andre systemer.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om nettbutikken",

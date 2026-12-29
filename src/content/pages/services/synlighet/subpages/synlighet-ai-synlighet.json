@@ -6,11 +6,16 @@
     "description": "Gjør det tydeligere for AI-tjenester hva dere tilbyr, hvem dere hjelper og hva svarene kan bygge på."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "AI-synlighet",
     "support": "Gjør det tydeligere for AI-tjenester hva dere tilbyr, hvem dere hjelper og hva svarene kan bygge på.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om AI-synlighet",

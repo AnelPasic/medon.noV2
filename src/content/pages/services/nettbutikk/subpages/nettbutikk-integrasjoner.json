@@ -6,11 +6,16 @@
     "description": "Koble nettbutikken til lager, regnskap eller fysisk butikk, slik at ordre og lagerstatus kan oppdateres der de trengs."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Integrasjoner for nettbutikk",
     "support": "Koble nettbutikken til lager, regnskap eller fysisk butikk, slik at ordre og lagerstatus kan oppdateres der de trengs.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om nettbutikken",

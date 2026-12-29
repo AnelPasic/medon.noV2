@@ -6,11 +6,16 @@
     "description": "Gjør det enklere for kunder å finne de riktige sidene dine når de søker etter det du tilbyr."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "SEO",
     "support": "Gjør det enklere for kunder å finne de riktige sidene dine når de søker etter det du tilbyr.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om SEO",

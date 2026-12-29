@@ -6,11 +6,16 @@
     "description": "Medon hjelper dere å bygge, flytte eller videreutvikle nettbutikk. Vi jobber med Shopify, WooCommerce og skreddersydde løsninger."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Nettbutikk og e-handel",
     "support": "Vi hjelper dere å bygge eller forbedre en nettbutikk som er enkel å handle i og enkel å drive.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om nettbutikken",

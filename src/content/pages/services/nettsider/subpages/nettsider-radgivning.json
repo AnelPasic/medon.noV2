@@ -6,11 +6,16 @@
     "description": "Få hjelp til å avklare behov, valg av publiseringsløsning og hva dere bør prioritere på nettsiden."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Rådgivning",
     "support": "Få hjelp til å avklare behov, valg av publiseringsløsning og hva dere bør prioritere på nettsiden.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om rådgivning",

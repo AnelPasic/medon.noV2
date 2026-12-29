@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 525" aria-hidden="true">
+  <defs>
+    <!-- Fade mask: fully opaque at top, transparent at bottom -->
+    <linearGradient id="fadeMask" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="bottomFade">
+      <rect width="1920" height="452" fill="url(#fadeMask)"/>
+    </mask>
+
+    <!-- Blur filters -->
+    <filter id="blurStrong" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="180"/>
+    </filter>
+    <filter id="blurBold" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="160"/>
+    </filter>
+    <filter id="blurCore" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="120"/>
+    </filter>
+    <filter id="blurWide" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="220"/>
+    </filter>
+  </defs>
+  <!-- Colorful glows, masked to fade at bottom -->
+  <g mask="url(#bottomFade)">
+    <!-- Vivid violet glow -->
+    <g opacity="0.95" filter="url(#blurStrong)">
+      <circle cx="450" cy="0" r="925" fill="#9600ff"/>
+    </g>
+
+    <!-- Deep magenta glow -->
+    <g opacity="0.85" filter="url(#blurBold)">
+      <circle cx="20" cy="460" r="360" fill="#FF49A1"/>
+    </g>
+
+    <!-- Rich orange glow -->
+    <g opacity="0.85" filter="url(#blurBold)">
+      <circle cx="720" cy="340" r="460" fill="#FF9C4A"/>
+    </g>
+
+    <!-- Warm coral wash -->
+    <g opacity="0.25" filter="url(#blurWide)">
+      <circle cx="880" cy="600" r="550" fill="#FFD3A5"/>
+    </g>
+
+    <!-- Electric blue-violet halo -->
+    <g opacity="0.25" filter="url(#blurBold)">
+      <circle cx="1350" cy="60" r="460" fill="#A387FF"/>
+    </g>
+
+    <!-- Bright cyan core highlight -->
+    <g opacity="0.25" filter="url(#blurCore)">
+      <circle cx="1400" cy="80" r="260" fill="#4FE1FF"/>
+    </g>
+  </g>
+</svg>

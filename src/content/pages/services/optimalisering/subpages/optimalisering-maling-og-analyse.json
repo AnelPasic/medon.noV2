@@ -6,11 +6,16 @@
     "description": "Få oversikt over hva folk gjør på nettsiden, og hvilke besøk som fører til henvendelser eller kjøp."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Måling og analyse",
     "support": "Få oversikt over hva folk gjør på nettsiden, og hvilke besøk som fører til henvendelser eller kjøp.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om optimalisering",

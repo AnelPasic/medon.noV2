@@ -6,11 +6,16 @@
     "description": "Vi bygger nye nettløsninger og utvider det dere allerede har når standardfunksjonene ikke strekker til."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Webutvikling",
     "support": "Vi bygger nye nettløsninger og utvider det dere allerede har når standardfunksjonene ikke strekker til.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om webutvikling",

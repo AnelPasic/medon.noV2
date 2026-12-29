@@ -6,7 +6,7 @@
     "description": "Eksempel på felles 404-presentasjon."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Vi fant ikke siden",
     "support": "Adressen finnes ikke i denne demonstrasjonen.",
     "primaryCta": {
@@ -14,7 +14,12 @@
       "href": "/"
     },
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "family": "error"
   },

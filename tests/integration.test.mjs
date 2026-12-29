@@ -113,8 +113,16 @@ test('the homepage and top menu point to the same four service overviews', () =>
   assert.equal(home.hero.primaryCta.href,'/#'+overview.section.id);
   assert.equal(contact.type,'content');
   const contactPage=pages.find(page=>page.slug==='kontakt');
-  const [contactIntro,contactDetails]=resolveSections(contactPage,masters,pages,[],shared);
-  assert.equal(contact.section,contactIntro.section);
+  const contactSections=resolveSections(contactPage,masters,pages,[],shared);
+  assert.equal(contactSections.length,1);
+  const [contactDetails]=contactSections;
+  assert.equal(contactDetails.type,'content');
+  assert.equal(contactDetails.section.layout,'two-columns');
+  assert.equal(contactDetails.section.items.length,2);
+  for(const href of ['mailto:kontakt@medon.no','tel:+4793035270']){
+    assert.ok(contact.section.body.includes(href));
+    assert.ok(contactDetails.section.items[0].text.includes(href));
+  }
   assert.ok(contact.section.links.some(link=>link.href==='/kontakt/#'+contactDetails.section.id));
   assert.deepEqual(chrome.navigation.map(item=>item.href),routes);
   assert.equal(chrome.headerOptions.showCta,false);
@@ -130,8 +138,15 @@ test('no invented active offer, protected source or lead submission', () => {
   assert.ok(!existsSync(join(root,'src/pages/api/leads.ts')));
   for(const master of Object.values(masters))if(master.type==='protected')assert.equal(master.publicationApproved,false);
   for(const p of pages){
-    if(p.hero.visual.kind==='image')assert.equal(p.hero.visual.image.src,'/images/pages/hero-demo.svg');
     assert.ok(resolveSections(p,masters,pages,[],shared).every(s=>s.type!=='global'||s.master.type!=='protected'));
+  }
+});
+test('Medon pages inherit the right-hand hero image layout and have an existing image', () => {
+  assert.equal(chrome.heroDefaults.layout,'split-right');
+  for(const page of pages){
+    assert.equal(page.hero.layout,'default',page.slug);
+    assert.equal(page.hero.visual.kind,'image',page.slug);
+    assert.ok(existsSync(join(root,'public',page.hero.visual.image.src)),page.slug);
   }
 });
 test('saved tone presets are editable through one CMS source', () => {

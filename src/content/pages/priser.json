@@ -6,11 +6,16 @@
     "description": "Eksempel på CMS-redigerbar tilbudsside."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "Tilbud og priser",
     "support": "Prisene er ikke definert i denne demonstrasjonen.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "family": "pricing"
   },

@@ -6,11 +6,16 @@
     "description": "Vurder om annonser i ChatGPT passer tilbudet deres, og hva dere bør klargjøre før en test."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "ChatGPT Ads",
     "support": "Vurder om annonser i ChatGPT passer tilbudet deres, og hva dere bør klargjøre før en test.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-chatgpt-ads.webp",
+        "alt": "Eksempler på ChatGPT-annonser på mobil.",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om ChatGPT Ads",

@@ -6,11 +6,16 @@
     "description": "Vi kartlegger verktøyene på nettsiden og hjelper dere med det tekniske oppsettet for cookievarsel og samtykke."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "GDPR og cookievarsel",
     "support": "Vi kartlegger verktøyene på nettsiden og hjelper dere med det tekniske oppsettet for cookievarsel og samtykke.",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Ta kontakt om gdpr og cookievarsel",

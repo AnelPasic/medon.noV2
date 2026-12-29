@@ -6,11 +6,16 @@
     "description": "Eksempelmetabeskrivelse for en tjeneste."
   },
   "hero": {
-    "layout": "centered-none",
+    "layout": "default",
     "title": "En tydelig tjeneste",
     "support": "Hva får kunden, og hvordan kommer kunden videre?",
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "src": "/images/pages/medon-gradient.svg",
+        "alt": "",
+        "kind": "illustration"
+      }
     },
     "primaryCta": {
       "label": "Se kontaktmuligheter",
