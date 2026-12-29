@@ -19,8 +19,9 @@
   },
   "listing": {
     "title": "Synlighet",
-    "summary": "Bli lettere å finne i søk og AI-svar, og nå kunder med relevante annonser.",
-    "visible": true
+    "summary": "Bli lettere å finne i Google, kart og AI-svar, og nå kunder med relevante annonser.",
+    "visible": true,
+    "label": "Se tjenester for synlighet"
   },
   "sections": [
     {

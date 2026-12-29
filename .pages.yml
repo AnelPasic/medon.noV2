@@ -541,11 +541,15 @@ components:
       placeholder: Velg side
       values:
 # CMS_URL_CHOICES_BEGIN
-        - { name: "/", label: "Medon | Forside — /" }
+        - { name: "/", label: "Nettsider, synlighet, nettbutikk og optimalisering | Medon — /" }
         - { name: "/innsikt/artikkel/", label: "Velge tjeneste: en enkel sjekkliste | Medon — /innsikt/artikkel/" }
         - { name: "/kontakt/", label: "Kontakt | Medon — /kontakt/" }
+        - { name: "/nettbutikk/", label: "Nettbutikk og e-handel | Medon — /nettbutikk/" }
+        - { name: "/nettsider/", label: "Nettsider og portaler | Medon — /nettsider/" }
         - { name: "/om/", label: "Om | Medon — /om/" }
+        - { name: "/optimalisering/", label: "Optimalisering av nettsider | Medon — /optimalisering/" }
         - { name: "/priser/", label: "Tilbud | Medon — /priser/" }
+        - { name: "/synlighet/", label: "Synlighet i søk, AI og annonser | Medon — /synlighet/" }
         - { name: "/tjeneste/", label: "Tjeneste | Medon — /tjeneste/" }
 # CMS_URL_CHOICES_END
   mediaVideo:
@@ -1142,11 +1146,15 @@ components:
       values:
 # PAGE_BUILDER_CHOICES_BEGIN
         - { name: "404", label: "Siden finnes ikke | Medon" }
-        - { name: "home", label: "Medon | Forside" }
+        - { name: "home", label: "Nettsider, synlighet, nettbutikk og optimalisering | Medon" }
         - { name: "innsikt/artikkel", label: "Velge tjeneste: en enkel sjekkliste | Medon" }
         - { name: "kontakt", label: "Kontakt | Medon" }
+        - { name: "nettbutikk", label: "Nettbutikk og e-handel | Medon" }
+        - { name: "nettsider", label: "Nettsider og portaler | Medon" }
         - { name: "om", label: "Om | Medon" }
+        - { name: "optimalisering", label: "Optimalisering av nettsider | Medon" }
         - { name: "priser", label: "Tilbud | Medon" }
+        - { name: "synlighet", label: "Synlighet i søk, AI og annonser | Medon" }
         - { name: "tjeneste", label: "Tjeneste | Medon" }
 # PAGE_BUILDER_CHOICES_END
   builderSections:

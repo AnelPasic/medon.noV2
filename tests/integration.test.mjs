@@ -104,7 +104,18 @@ test('Service overviews list their direct subpages in the same order as their su
   }
 });
 
-test('neutral navigation routes exist and search/languages are not fake', () => {
+test('the homepage and top menu point to the same four service overviews', () => {
+  const routes=['/nettsider/','/synlighet/','/nettbutikk/','/optimalisering/'];
+  const sections=resolveSections(home,masters,pages,[],shared);
+  const [overview,contact]=sections;
+  assert.equal(overview.type,'pageList');
+  assert.deepEqual(overview.items.map(item=>item.href),routes);
+  assert.equal(home.hero.primaryCta.href,'/#'+overview.section.id);
+  assert.equal(contact.type,'content');
+  assert.ok(contact.section.links.some(link=>link.href==='/kontakt/'));
+  assert.deepEqual(chrome.navigation.map(item=>item.href),routes);
+  assert.equal(chrome.headerOptions.showCta,false);
+  assert.ok(!chrome.primaryCta);
   assert.equal(chrome.headerOptions.showSearch,true);
   assert.equal(chrome.headerOptions.showLanguageSwitch,true);
   const paths=new Set(pages.map(p=>publicPath(p.slug)));
@@ -148,7 +159,9 @@ test('commercial sales-copy authoring contract is shipped and separate from tone
 });
 
 test('native shared source reuses one JSON on two pages, local hide is independent',()=>{
-  const h=resolveSections(home,masters,pages,[],shared),s=resolveSections(service,masters,pages,[],shared);
+  const placement={_block:'sharedContent',entry:'felles-eksempel'};
+  const homeFixture={...home,sections:[...home.sections,placement]};
+  const h=resolveSections(homeFixture,masters,pages,[],shared),s=resolveSections(service,masters,pages,[],shared);
   const a=h.find(x=>x.type==='content'&&x.section.id==='felles-eksempel');
   const b=s.find(x=>x.type==='content'&&x.section.id==='felles-eksempel');
   assert.deepEqual(a?.section,b?.section);
@@ -157,7 +170,7 @@ test('native shared source reuses one JSON on two pages, local hide is independe
   assert.equal(a.section.layout,'three-columns');
   const hidden={...service,sections:service.sections.map(x=>x._block==='sharedContent'?{...x,visibility:'hidden'}:x)};
   assert.ok(!resolveSections(hidden,masters,pages,[],shared).some(x=>x.type==='content'&&x.section.id==='felles-eksempel'));
-  assert.ok(resolveSections(home,masters,pages,[],shared).some(x=>x.type==='content'&&x.section.id==='felles-eksempel'));
+  assert.ok(resolveSections(homeFixture,masters,pages,[],shared).some(x=>x.type==='content'&&x.section.id==='felles-eksempel'));
 });
 test('invalid, duplicate and colliding shared sources fail before publication',()=>{
   const source=json('src/content/global-content/felles-eksempel.json');
@@ -166,9 +179,10 @@ test('invalid, duplicate and colliding shared sources fail before publication',(
   assert.throws(()=>validateSharedContentEntries({'x.json':{...source,id:'x'},'y.json':{...source,id:'y'}}),/Duplicate shared content identity/);
   const missing={...home,sections:[...home.sections,{_block:'sharedContent',entry:'does-not-exist'}]};
   assert.throws(()=>resolveSections(missing,masters,pages,[],shared),/Missing shared source/);
-  const twice={...home,sections:[...home.sections,{_block:'sharedContent',entry:'felles-eksempel',visibility:'hidden'}]};
+  const placement={_block:'sharedContent',entry:'felles-eksempel'};
+  const twice={...home,sections:[...home.sections,placement,{...placement,visibility:'hidden'}]};
   assert.throws(()=>resolveSections(twice,masters,pages,[],shared),/Duplicate shared placement/);
-  const collision={...home,sections:[...home.sections,{_block:'content',id:'felles-eksempel',heading:'Collision',body:[]}]};
+  const collision={...home,sections:[...home.sections,placement,{_block:'content',id:'felles-eksempel',heading:'Collision',body:[]}]};
   assert.throws(()=>resolveSections(collision,masters,pages,[],shared),/Duplicate rendered anchor/);
 });
 test('featured Hero proof cannot bypass shared approval, named permission or evidence',()=>{

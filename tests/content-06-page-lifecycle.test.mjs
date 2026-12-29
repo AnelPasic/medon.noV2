@@ -126,6 +126,11 @@ test('CONTENT-06: root service security, pinned picker and link safety',()=>{
   for(const name of ['404','home','kontakt','om','priser','tjeneste'])
    writeFileSync(join(folder,name+'.json'),readFileSync(new URL('../src/content/pages/'+name+'.json',import.meta.url),'utf8'));
   writeFileSync(join(folder,'managed-articles','innsikt-artikkel.json'),readFileSync(new URL('../src/content/pages/managed-articles/innsikt-artikkel.json',import.meta.url),'utf8'));
+  for(const service of ['nettsider','synlighet','nettbutikk','optimalisering']){
+   const path='services/'+service;
+   mkdirSync(join(folder,path),{recursive:true});
+   writeFileSync(join(folder,path,'index.json'),readFileSync(new URL('../src/content/pages/'+path+'/index.json',import.meta.url),'utf8'));
+  }
   writeFileSync(join(folder,'demo-service.json'),JSON.stringify({...base,slug:'demo-service'}));
   const config=join(tmp,'.pages.yml');writeFileSync(config,readFileSync(new URL('../.pages.yml',import.meta.url),'utf8'));
   const script=new URL('../scripts/sync-page-options.mjs',import.meta.url);

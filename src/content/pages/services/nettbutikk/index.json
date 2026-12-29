@@ -19,8 +19,9 @@
   },
   "listing": {
     "title": "Nettbutikk",
-    "summary": "Få hjelp med plattformvalg, bygging eller videreutvikling av nettbutikken.",
-    "visible": true
+    "summary": "Start, flytt eller forbedre nettbutikken. Få hjelp med plattformvalg, betaling, frakt og drift.",
+    "visible": true,
+    "label": "Se nettbutikktjenestene"
   },
   "sections": [
     {

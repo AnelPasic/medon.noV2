@@ -19,8 +19,9 @@
   },
   "listing": {
     "title": "Nettsider",
-    "summary": "Få hjelp til å bygge en ny nettside eller forbedre den dere har.",
-    "visible": true
+    "summary": "Bygg en ny nettside eller få hjelp med design, funksjoner og integrasjoner på den dere har.",
+    "visible": true,
+    "label": "Se nettsidetjenestene"
   },
   "sections": [
     {

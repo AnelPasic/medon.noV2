@@ -36,7 +36,7 @@ test('CONTENT-01: one native source for each editable family; fixed masters do n
  }
 });
 
-test('CONTENT-01: real neutral Home, Tjeneste and Artikkel use local page ownership and typed references',()=>{
+test('CONTENT-01: Home, Tjeneste and Artikkel use local page ownership and typed references',()=>{
  const home=json('../src/content/pages/home.json');
  const service=json('../src/content/pages/tjeneste.json');
  const article=json('../src/content/pages/managed-articles/innsikt-artikkel.json');
@@ -48,9 +48,8 @@ test('CONTENT-01: real neutral Home, Tjeneste and Artikkel use local page owners
    assert.ok(Array.isArray(page.faq));
    assert.equal(builderPageSchema.safeParse(page).success,true,kind);
  }
- for(const page of [home,service])assert.ok(page.sections.some(s=>s._block==='sharedContent'&&s.entry==='felles-eksempel'));
- assert.ok(home.sections.some(s=>s._block==='global'&&s.element==='process'));
- assert.ok(home.sections.some(s=>s._block==='global'&&s.element==='faq'));
+ assert.ok(service.sections.some(s=>s._block==='sharedContent'&&s.entry==='felles-eksempel'));
+ assert.ok(home.sections.some(s=>s._block==='pageList'&&s.pageList.entries.every(entry=>entry._block==='page')));
  assert.equal(article.sections.some(s=>s._block==='sharedContent'||s._block==='global'),false);
  for(const page of [home,service,article])assert.equal(Object.hasOwn(page,'globalMasters'),false);
  assert.equal(Object.hasOwn(home,'header'),false);

@@ -19,8 +19,9 @@
   },
   "listing": {
     "title": "Optimalisering",
-    "summary": "Få mer ut av trafikken dere allerede har.",
-    "visible": true
+    "summary": "Få mer ut av besøkene dere allerede har med bedre landingssider, raskere sider og enklere vei til kontakt eller kjøp.",
+    "visible": true,
+    "label": "Se optimaliseringstjenestene"
   },
   "sections": [
     {

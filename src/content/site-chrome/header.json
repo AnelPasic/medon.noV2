@@ -136,31 +136,8 @@
           "href": "/optimalisering/ab-testing/"
         }
       ]
-    },
-    {
-      "kind": "link",
-      "id": "pris",
-      "label": "Tilbud",
-      "href": "/priser/"
-    },
-    {
-      "kind": "link",
-      "id": "innsikt",
-      "label": "Innsikt",
-      "href": "/innsikt/artikkel/"
-    },
-    {
-      "kind": "link",
-      "id": "kontakt",
-      "label": "Kontakt",
-      "href": "/kontakt/"
     }
   ],
-  "primaryCta": {
-    "label": "Kontakt (demo)",
-    "href": "/kontakt/",
-    "variant": "default"
-  },
   "utilityLinks": [],
   "languages": [
     {
@@ -183,6 +160,6 @@
     "sticky": true,
     "showLanguageSwitch": true,
     "showSearch": true,
-    "showCta": true
+    "showCta": false
   }
 }

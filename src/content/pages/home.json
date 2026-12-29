@@ -2,93 +2,68 @@
   "slug": "home",
   "kind": "home",
   "seo": {
-    "title": "Medon | Forside",
-    "description": "Demometabeskrivelse som skal erstattes."
+    "title": "Nettsider, synlighet, nettbutikk og optimalisering | Medon",
+    "description": "Medon bygger nettsider og nettbutikker, hjelper kunder å finne dere og gjør det enklere for besøkende å ta kontakt eller kjøpe."
   },
   "hero": {
-    "layout": "split-right",
-    "title": "Én struktur for flere nettstedstyper",
-    "support": "Denne nøytrale demonstrasjonen viser delt navigasjon, redigerbare sider, innholdsseksjoner og PageList.",
+    "layout": "centered-none",
+    "title": "SEO, Google Ads og nettsider som gir deg flere henvendelser og salg",
+    "support": "Vi bygger nettsider og nettbutikker, hjelper kundene å finne dere og gjør det enklere for dem å ta kontakt eller kjøpe.",
     "primaryCta": {
-      "label": "Les om tjenesten",
-      "href": "/tjeneste/"
+      "label": "Finn riktig tjeneste",
+      "href": "/#tjenester"
     },
     "visual": {
-      "kind": "image",
-      "image": {
-        "src": "/images/pages/hero-demo.svg",
-        "alt": "",
-        "positionX": 50,
-        "positionY": 50,
-        "kind": "photo"
-      }
+      "kind": "none"
     }
   },
   "listing": {
     "visible": true
   },
-  "faq": [
-    {
-      "question": "Er dette en ferdig kundeside?",
-      "answer": "Nei. Dette er en teknisk demonstrasjon med fiktivt innhold."
-    }
-  ],
+  "faq": [],
   "sections": [
     {
+      "_block": "pageList",
+      "id": "tjenester",
+      "heading": "Hva trenger dere hjelp med?",
+      "visibility": "visible",
+      "pageList": {
+        "source": "pages",
+        "mode": "manual",
+        "layout": "cards",
+        "columns": 2,
+        "entries": [
+          {
+            "_block": "page",
+            "slug": "nettsider"
+          },
+          {
+            "_block": "page",
+            "slug": "synlighet"
+          },
+          {
+            "_block": "page",
+            "slug": "nettbutikk"
+          },
+          {
+            "_block": "page",
+            "slug": "optimalisering"
+          }
+        ]
+      }
+    },
+    {
       "_block": "content",
-      "id": "introduksjon",
-      "heading": "Dette leverer vi",
-      "body": "Vi bygger nettsider og nettbutikker, hjelper kundene med å finne dere og gjør det enklere for dem å ta neste steg.",
+      "id": "kontakt-oss",
+      "heading": "Usikker på hvor dere skal begynne?",
+      "body": "Fortell oss hva dere vil få til, så kan vi hjelpe dere med å finne det første steget.",
       "links": [
         {
-          "label": "Nettsider",
-          "href": "/nettsider/"
-        },
-        {
-          "label": "Synlighet",
-          "href": "/synlighet/"
-        },
-        {
-          "label": "Nettbutikk",
-          "href": "/nettbutikk/"
-        },
-        {
-          "label": "Optimalisering",
-          "href": "/optimalisering/"
+          "label": "Kontakt Medon",
+          "href": "/kontakt/"
         }
       ],
       "visibility": "visible"
-    },
-    {
-      "_block": "sharedContent",
-      "entry": "felles-eksempel",
-      "visibility": "visible"
-    },
-    {
-      "_block": "global",
-      "id": "prosess",
-      "element": "process",
-      "visibility": "visible"
-    },
-    {
-      "_block": "global",
-      "id": "sporsmal",
-      "element": "faq",
-      "visibility": "visible"
-    },
-    {
-      "_block": "pageList",
-      "id": "artikler",
-      "heading": "Relevante artikler",
-      "visibility": "visible",
-      "pageList": {
-        "source": "articles",
-        "mode": "automatic",
-        "sort": "editorial",
-        "limit": 3,
-        "layout": "alternating",
-        "entries": []
-      }
     }
   ]
 }
