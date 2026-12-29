@@ -53,16 +53,8 @@
       }
     },
     {
-      "_block": "content",
-      "id": "kontakt-oss",
-      "heading": "Usikker på hvor dere skal begynne?",
-      "body": "Fortell oss hva dere vil få til, så kan vi hjelpe dere med å finne det første steget.",
-      "links": [
-        {
-          "label": "Kontakt Medon",
-          "href": "/kontakt/"
-        }
-      ],
+      "_block": "sharedContent",
+      "entry": "kontakt-oss",
       "visibility": "visible"
     }
   ]

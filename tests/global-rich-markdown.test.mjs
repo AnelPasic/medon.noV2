@@ -58,11 +58,16 @@ test('safe rich text emits semantic h2-h6, ordered lists, emphasis and links',()
  assert.match(renderSafeMarkdown('1. En\n2. To'),/<ol><li>En<\/li><li>To<\/li><\/ol>/);
  assert.match(renderSafeMarkdown('**Fet** og _kursiv_'),/<strong>Fet<\/strong> og <em>kursiv<\/em>/);
  assert.match(renderSafeMarkdown('[Besøk](/kontakt/)'),/<a href="\/kontakt\/">Besøk<\/a>/);
+ assert.equal(renderSafeMarkdown('[Send e-post](mailto:mail+test@example.com)'),
+  '<p><a href="mailto:mail+test@example.com">Send e-post</a></p>');
+ assert.equal(renderSafeMarkdown('[Ring](tel:+4712345678)'),
+  '<p><a href="tel:+4712345678">Ring</a></p>');
  assert.equal(hasRichMarkdown('Vanlig tekst\nmed linjeskift'),false);
  assert.throws(()=>renderSafeMarkdown('# Hovedoverskrift'),/H1/);
 });
-test('raw HTML escaped and javascript/data/credential links cannot become active',()=>{
- for(const input of ['- <img src=x onerror=alert(1)>','## <script>test</script>','[click](javascript:alert(1))','[click](data:text/html,a)','[click](//danger.test)','[click](https://user:secret@example.com)']){
+test('raw HTML escaped and unsafe link targets cannot become active',()=>{
+ for(const input of ['- <img src=x onerror=alert(1)>','## <script>test</script>','[click](javascript:alert(1))','[click](data:text/html,a)','[click](//danger.test)','[click](https://user:secret@example.com)',
+  '[click](mailto:mail@example.com?bcc=other@example.com)','[click](mailto:mail%0A@example.com)','[click](tel:+4712345678;ext=9)']){
   const rendered=renderSafeMarkdown(input);
   assert.doesNotMatch(rendered,/<script\b|<img\b|<a href="(?:javascript|data|\/\/)/i);
   if(input.includes('[click]'))assert.doesNotMatch(rendered,/<a href=/);

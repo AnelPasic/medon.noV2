@@ -3,12 +3,12 @@
   "kind": "utility",
   "seo": {
     "title": "Kontakt | Medon",
-    "description": "Teknisk demonstrasjon uten aktivt kontaktskjema."
+    "description": "Kontakt Medon AS på telefon eller e-post. Finn kontaktinformasjon for utvikling, SEO, markedsføring, salg og support."
   },
   "hero": {
     "layout": "centered-none",
-    "title": "Kontakt",
-    "support": "Denne demonstrasjonen sender ikke inn skjemaer eller kundeopplysninger.",
+    "title": "Kontakt Medon",
+    "support": "Har dere et prosjekt på gang eller trenger hjelp med en løsning dere allerede har? Vi holder til på Kolbotn.",
     "visual": {
       "kind": "none"
     }
@@ -20,10 +20,44 @@
   "faq": [],
   "sections": [
     {
+      "_block": "sharedContent",
+      "entry": "kontakt-oss",
+      "visibility": "visible"
+    },
+    {
       "_block": "content",
-      "id": "kontaktinfo",
-      "heading": "Skjema er ikke tilkoblet",
-      "body": "Et fungerende skjema, databehandling og meldingslevering må installeres og verifiseres separat før kundelansering.",
+      "id": "kontaktpunkter",
+      "heading": "Finn riktig kontakt",
+      "layout": "two-columns",
+      "items": [
+        {
+          "title": "Utvikling",
+          "text": "Nettsider, nettbutikker og tekniske spørsmål.\n\n[dev@medon.no](mailto:dev@medon.no)\n\n[+47 92 61 71 31](tel:+4792617131)"
+        },
+        {
+          "title": "SEO og markedsføring",
+          "text": "Synlighet, annonsering og optimalisering.\n\n[seo@medon.no](mailto:seo@medon.no)\n\n[+47 92 61 71 31](tel:+4792617131)"
+        },
+        {
+          "title": "Salg",
+          "text": "Spørsmål om tjenester og nye prosjekter.\n\n[salg@medon.no](mailto:salg@medon.no)\n\n[+47 93 03 52 70](tel:+4793035270)"
+        },
+        {
+          "title": "Support",
+          "text": "Hjelp med løsninger dere allerede bruker.\n\n[support@medon.no](mailto:support@medon.no)"
+        }
+      ],
+      "visibility": "visible"
+    },
+    {
+      "_block": "content",
+      "id": "medon-as",
+      "heading": "Medon AS",
+      "body": [
+        "Klaus Egges vei 47, 1410 Kolbotn",
+        "Organisasjonsnummer 925 595 624",
+        "Post: [post@medon.no](mailto:post@medon.no)"
+      ],
       "visibility": "visible"
     }
   ]

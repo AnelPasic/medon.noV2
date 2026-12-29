@@ -112,7 +112,10 @@ test('the homepage and top menu point to the same four service overviews', () =>
   assert.deepEqual(overview.items.map(item=>item.href),routes);
   assert.equal(home.hero.primaryCta.href,'/#'+overview.section.id);
   assert.equal(contact.type,'content');
-  assert.ok(contact.section.links.some(link=>link.href==='/kontakt/'));
+  const contactPage=pages.find(page=>page.slug==='kontakt');
+  const [contactIntro,contactDetails]=resolveSections(contactPage,masters,pages,[],shared);
+  assert.equal(contact.section,contactIntro.section);
+  assert.ok(contact.section.links.some(link=>link.href==='/kontakt/#'+contactDetails.section.id));
   assert.deepEqual(chrome.navigation.map(item=>item.href),routes);
   assert.equal(chrome.headerOptions.showCta,false);
   assert.ok(!chrome.primaryCta);

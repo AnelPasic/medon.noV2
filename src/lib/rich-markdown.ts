@@ -8,6 +8,8 @@ function href(value:string):string|undefined {
   if(!value||/[\u0000-\u0020\u007f<>"'\\]/.test(value))return;
   if(value.startsWith('/'))return value.startsWith('//')?undefined:value;
   if(value.startsWith('#'))return /^#[A-Za-z][A-Za-z0-9_-]*$/.test(value)?value:undefined;
+  // Contact links accept a plain number or mailbox, without parameters.
+  if(/^(?:tel:\+?[0-9]{3,15}|mailto:[a-z0-9._+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+)$/i.test(value))return value;
   try{const url=new URL(value);return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?value:undefined;}
   catch{return;}
 }

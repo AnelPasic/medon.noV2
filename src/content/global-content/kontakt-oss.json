@@ -1,0 +1,14 @@
+{
+  "_block": "content",
+  "uid": "75c2c4bb-7a1f-4245-be15-d96b03ba5506",
+  "id": "kontakt-oss",
+  "name": "Kontakt Medon",
+  "heading": "Ring eller send e-post",
+  "body": "Fortell kort hva dere trenger hjelp med. Ring [+47 93 03 52 70](tel:+4793035270) eller skriv til [kontakt@medon.no](mailto:kontakt@medon.no).",
+  "links": [
+    {
+      "label": "Flere kontaktmuligheter",
+      "href": "/kontakt/#kontaktpunkter"
+    }
+  ]
+}
