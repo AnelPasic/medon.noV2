@@ -16,12 +16,16 @@
     "visual": {
       "kind": "image",
       "image": {
-        "src": "/images/pages/medon-gradient.svg",
+        "src": "/images/pages/medon-hero-forside.webp",
         "alt": "",
-        "kind": "illustration"
+        "kind": "photo"
       }
     },
-    "family": "error"
+    "family": "error",
+    "background": {
+      "kind": "file",
+      "file": "/images/hero-backgrounds/medon-gradient.svg"
+    }
   },
   "listing": {
     "title": "404",

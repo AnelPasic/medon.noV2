@@ -12,12 +12,16 @@
     "visual": {
       "kind": "image",
       "image": {
-        "src": "/images/pages/medon-gradient.svg",
+        "src": "/images/pages/medon-hero-forside.webp",
         "alt": "",
-        "kind": "illustration"
+        "kind": "photo"
       }
     },
-    "family": "pricing"
+    "family": "pricing",
+    "background": {
+      "kind": "file",
+      "file": "/images/hero-backgrounds/medon-gradient.svg"
+    }
   },
   "listing": {
     "title": "Tilbud",

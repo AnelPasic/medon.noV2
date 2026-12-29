@@ -14,6 +14,8 @@ import Arrow from './Arrow.astro';
 import TermText from './TermText.astro';
 import HeroPhoto from './HeroMedia.astro';
 import HeroContainer from './HeroContainer.astro';
+import HeroBackground from './HeroBackground.astro';
+import {heroBackgroundSource} from '../lib/hero-background';
 interface Props {hero:BuilderPage['hero'];featuredProof?:HeroProofCase;family?:BuilderPage['kind'];demo?:boolean;breadcrumbs?:readonly ArticleCrumb[];}
 const {hero:sourceHero,featuredProof,family:kind='home',demo=false}=Astro.props;
 const hero=resolveHeroDefaults(sourceHero,chrome.heroDefaults);
@@ -32,7 +34,8 @@ const media=content.visual.kind!=='none',auxiliary=family==='assessment'&&Astro.
 const split=content.titleEmphasis==='first-sentence'&&content.title.includes('.')?content.title.indexOf('.')+1:0;
 const shellInside=inner;
 const surface=surfaceAttribute(hero.surface);
-const classes=['commercial-hero',surfaceClasses(surface??'default'),family==='home'?'home-hero shell':service?'service-hero shell':family==='pricing'?'pricing-hero shell':inner?'inner-hero':family==='error'?'error-page shell':'glossary-hero'];
+const background=heroBackgroundSource(hero.background);
+const classes=['commercial-hero',surfaceClasses(surface??'default'),background&&'bg-transparent!',family==='home'?'home-hero shell':service?'service-hero shell':family==='pricing'?'pricing-hero shell':inner?'inner-hero':family==='error'?'error-page shell':'glossary-hero'];
 const anchor=family==='service'?'service-hero':family==='pricing'?'pricing-hero':undefined;
 const centered=content.layout==='centered',left=content.layout==='split-left';
 const stacked=content.layout==='stack-first'||content.layout==='stack-last';
@@ -42,6 +45,7 @@ const frameLayout=stacked?[]:family==='home'
  : media?['gap-8 min-[901px]:gap-16',!centered&&(left?'min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]':'min-[901px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]')]
  : auxiliary?['items-start gap-[30px] min-[651px]:gap-[45px] min-[1101px]:gap-[85px]',!centered&&'min-[651px]:grid-cols-2']:[];
 ---
+<HeroBackground source={background} surface={surface??(inner?'base-200':'base-100')}>
 <Section id={demo?undefined:anchor} class:list={classes} data-surface={surface} data-hero-family={family} data-hero-layout={content.layout} data-hero-visual={media?content.visual.kind:auxiliary?'auxiliary':'none'}>
  <HeroContainer contained={shellInside}>
 
@@ -68,3 +72,4 @@ const frameLayout=stacked?[]:family==='home'
   </div>
  </HeroContainer>
 </Section>
+</HeroBackground>

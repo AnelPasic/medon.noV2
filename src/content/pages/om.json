@@ -12,10 +12,14 @@
     "visual": {
       "kind": "image",
       "image": {
-        "src": "/images/pages/medon-gradient.svg",
-        "alt": "",
-        "kind": "illustration"
+        "src": "/images/pages/medon-hero-kontakt.webp",
+        "alt": "To personer går gjennom et prosjekt sammen på en bærbar PC.",
+        "kind": "photo"
       }
+    },
+    "background": {
+      "kind": "file",
+      "file": "/images/hero-backgrounds/medon-gradient.svg"
     }
   },
   "listing": {

@@ -12,14 +12,18 @@
     "visual": {
       "kind": "image",
       "image": {
-        "src": "/images/pages/medon-gradient.svg",
-        "alt": "",
-        "kind": "illustration"
+        "src": "/images/pages/medon-hero-nettsider.webp",
+        "alt": "Samme nettside vist på en bærbar PC og en mobil.",
+        "kind": "photo"
       }
     },
     "primaryCta": {
       "label": "Ta kontakt om integrasjoner",
       "href": "/kontakt/"
+    },
+    "background": {
+      "kind": "file",
+      "file": "/images/hero-backgrounds/medon-gradient.svg"
     }
   },
   "listing": {

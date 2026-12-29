@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="725" viewBox="0 0 1920 725" aria-hidden="true">
+  <defs>
+    <!-- Bottom fade to transparent -->
+    <linearGradient id="fadeMask" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#fff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="bottomFade">
+      <rect width="1920" height="725" fill="url(#fadeMask)"/>
+    </mask>
+
+    <!-- Blur filters tuned to match softness -->
+    <filter id="blurXL" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="200"/>
+    </filter>
+    <filter id="blurL" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="170"/>
+    </filter>
+    <filter id="blurM" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="130"/>
+    </filter>
+    <filter id="blurS" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="90"/>
+    </filter>
+  </defs>
+
+  <!-- Composition masked to fade out at the bottom -->
+  <g mask="url(#bottomFade)">
+    <!-- Top-left violet block (broad) -->
+    <g opacity="0.95" filter="url(#blurXL)">
+      <circle cx="120" cy="-120" r="720" fill="#7f2dff"/>
+    </g>
+
+    <!-- Left-center pink core, slightly to the right of violet -->
+    <g opacity="0.85" filter="url(#blurM)">
+      <circle cx="560" cy="290" r="330" fill="#ff55b0"/>
+    </g>
+
+    <!-- Central warm orange blob -->
+    <g opacity="0.9" filter="url(#blurL)">
+      <circle cx="820" cy="260" r="460" fill="#f6b36a"/>
+    </g>
+
+    <!-- Soft warm white/peach lift near bottom-left -->
+    <g opacity="0.7" filter="url(#blurXL)">
+      <circle cx="760" cy="640" r="650" fill="#ffedd9"/>
+    </g>
+
+    <!-- Top-right lavender halo -->
+    <g opacity="0.7" filter="url(#blurL)">
+      <circle cx="1320" cy="60" r="520" fill="#b5a6ff"/>
+    </g>
+
+    <!-- Cyan highlight inside the top-right halo -->
+    <g opacity="0.85" filter="url(#blurS)">
+      <circle cx="1220" cy="70" r="260" fill="#76d9f8"/>
+    </g>
+
+    <!-- Very soft wide feather across top to mimic vignette -->
+    <g opacity="0.35" filter="url(#blurXL)">
+      <ellipse cx="520" cy="-220" rx="1200" ry="380" fill="#a281ff"/>
+    </g>
+  </g>
+</svg>

@@ -23,6 +23,8 @@ Denne veiledningen bygger på **testet Oslo-pilot** [PR #56](https://github.com/
 
 **Redigeringsregel:** Finn hvem som eier teksten før du endrer den. Side-JSON eier **lokalt innhold og referansens plassering**, global-content eier **gjenbrukbar tekst**, global-masters eier **felles data/funksjoner**, site-chrome eier **rammeverket**, tonefilen er **redaksjonelt signal**. Bevar godkjente priser, proof, ID/anker, CTA-/form-identitet og eksisterende editorer. Ingen rå HTML/JS, parallell CMS, automatisk kopiering/promotering eller migrering av eierdata.
 
+**Hero → Hero background** styrer bakgrunnen på den enkelte siden. Velg et bilde fra mediebiblioteket eller lim inn et komplett SVG-bilde. **Visuelt innhold** styrer fortsatt bildet eller videoen ved siden av teksten.
+
 **Forskjell fra Oslo-piloten:** Oslo har åtte **separate** `global-elements/*.json` og separate evidensfiler `proof/*.json`. Starteren samler faste masterelementer i **én** `global-masters.json`. Det er en bevisst lagringsforskjell, men **samme redaksjonelle eierskapsmodell**. Vi innfører ikke en risikabel migrering bare for å få identiske filstier. Nye klienter skal aldri arve Oslo-tekster, kundelister, priser, merkevare eller bevis.
 
 ## Artikkelmal og tjenestekoblinger

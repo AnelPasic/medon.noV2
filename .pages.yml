@@ -35,6 +35,13 @@ media:
     input: public/images/pages
     output: /images/pages
     extensions: [svg, png, webp, jpg, jpeg, avif]
+  - name: heroBackgrounds
+    label: Hero backgrounds
+    input: public/images/hero-backgrounds
+    output: /images/hero-backgrounds
+    extensions: [svg, png, webp, jpg, jpeg, avif]
+    rename: safe
+    maxsize: 5MB
   - name: builderListingImages
     label: Bilder i innholdslister
     input: public/images/listing
@@ -944,6 +951,21 @@ components:
         label: Oppsett
         component: heroLayoutChoice
       - { name: surface, label: Fargepar, component: richSurface }
+      - name: background
+        label: Hero background
+        description: Decorative background behind the whole hero. The image or video next to the text is set separately under Visuelt innhold.
+        type: block
+        blockKey: kind
+        blocks:
+          - { name: none, label: None, fields: [] }
+          - name: file
+            label: Upload or choose an image
+            fields:
+              - { name: file, label: Background file, type: image, required: true, options: { media: heroBackgrounds } }
+          - name: svg
+            label: Paste SVG
+            fields:
+              - { name: svg, label: SVG code, type: code, required: true, options: { format: html } }
       - name: family
         label: Hero-variant (kun spesialsider)
         description: Tomt felt bruker sidetypen. Bruk Oslo sine varianter for pris, vurdering, begrep og 404.

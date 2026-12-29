@@ -1,0 +1,20 @@
+---
+import { surfaceClasses, type Surface } from '../lib/surface';
+
+interface Props {
+  source?: string;
+  surface: Surface;
+}
+
+const { source, surface } = Astro.props;
+const scrim = `color-mix(in oklab, var(--color-${surface}) 70%, transparent)`;
+---
+{source ? (
+  <div
+    data-hero-background
+    class:list={['bg-cover bg-top bg-no-repeat', surfaceClasses(surface)]}
+    style={{ backgroundImage: `linear-gradient(${scrim}, ${scrim}), url("${source}")` }}
+  >
+    <slot />
+  </div>
+) : <slot />}

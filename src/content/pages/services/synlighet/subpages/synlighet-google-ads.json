@@ -20,6 +20,10 @@
     "primaryCta": {
       "label": "Ta kontakt om Google Ads",
       "href": "/kontakt/"
+    },
+    "background": {
+      "kind": "file",
+      "file": "/images/hero-backgrounds/medon-gradient.svg"
     }
   },
   "listing": {

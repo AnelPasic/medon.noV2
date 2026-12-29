@@ -1,6 +1,7 @@
 import { cardPriceSchema, sectionCardFields } from './lib/section-cards.ts';
 import { cardMediaFields } from './lib/card-media.ts';
 import { heroVisualWithVideo, cardVideoSchema, resolveVideo, videoSchema } from './lib/media-video.ts';
+import { heroBackgroundSchema } from './lib/hero-background.ts';
 import {heroLayoutChoiceSchema,heroActionAppearanceFields,optionalHeroActionSchema} from './lib/hero-defaults.ts';
 import { z } from 'astro/zod';
 import { articleSchema, articleSummarySchema, matchesArticleService } from './lib/article.ts';
@@ -133,6 +134,7 @@ export const builderPageSchema = z.preprocess(projectCmsLinks, z.object({
   seo: z.object({ title: text, description: text, noindex: z.boolean().optional() }).strict(),
   hero: z.object({
     surface: surfaceSchema.optional(),
+    background: heroBackgroundSchema,
     layout: heroLayoutChoiceSchema,
     family: z.enum(['pricing','assessment','glossary','error']).optional(),
     eyebrow: z.string().optional(), title: text, support: text,

@@ -12,10 +12,14 @@
     "visual": {
       "kind": "image",
       "image": {
-        "src": "/images/pages/medon-kontakt.webp",
-        "alt": "",
+        "src": "/images/pages/medon-hero-kontakt.webp",
+        "alt": "To personer går gjennom et prosjekt sammen på en bærbar PC.",
         "kind": "photo"
       }
+    },
+    "background": {
+      "kind": "file",
+      "file": "/images/hero-backgrounds/medon-kontakt.svg"
     }
   },
   "listing": {
