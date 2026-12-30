@@ -82,5 +82,11 @@ export function mountSiteChromeHeaders():void {
     if(header.dataset.mwsMounted==='1')return;
     header.dataset.mwsMounted='1';
     mountHeaderNavigation(header);
+    if (header.hasAttribute('data-hero-nav')) {
+      const updateBackground = () => header.toggleAttribute('data-nav-scrolled', window.scrollY > 0);
+      updateBackground();
+      window.addEventListener('scroll', updateBackground, { passive: true });
+      window.addEventListener('pageshow', updateBackground);
+    }
   });
 }

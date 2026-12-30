@@ -38,10 +38,12 @@ test('canonical palette roles are preserved but never leak into edited CMS theme
  }
 });
 
-test('Starter exports both typography fields and keeps the Oslo default fonts',()=>{
+test('CMS selects Montserrat for Medon and retains the Oslo fallback fonts',()=>{
  const global=read('src/styles/global.css');
  const base=read('src/components/BaseLayout.astro');
- assert.ok(!('typography' in appearance));
+ const medon=typographyVariables(typographySchema.parse(appearance.typography));
+ assert.equal(medon['--font-heading'],"'Montserrat Variable', sans-serif");
+ assert.equal(medon['--font-body'],medon['--font-heading']);
  assert.match(base, /@fontsource-variable\/instrument-sans/);
  assert.match(base, /@fontsource-variable\/figtree/);
  assert.match(global, /--font-heading: 'Instrument Sans Variable'/);

@@ -7,6 +7,9 @@
   "heroDefaults": {
     "layout": "split-right"
   },
+  "typography": {
+    "fontFamily": "montserrat"
+  },
   "showThemeSwitch": true,
   "themes": {
     "defaultMode": "light",

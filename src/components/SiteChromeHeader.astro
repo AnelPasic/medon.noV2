@@ -11,8 +11,8 @@ import SiteChromeSearch from './SiteChromeSearch.astro';
 import Arrow from './Arrow.astro';
 import PhosphorIcon from './PhosphorIcon.astro';
 
-interface Props { config: SiteChrome; instanceId?: string; }
-const { config: input, instanceId = 'site' } = Astro.props;
+interface Props { config: SiteChrome; instanceId?: string; overHero?: boolean; }
+const { config: input, instanceId = 'site', overHero = false } = Astro.props;
 const config = siteChromeSchema.parse(input);
 const mobileId = 'mws-' + instanceId + '-mobile-nav';
 const options = config.headerOptions;
@@ -29,8 +29,8 @@ const ctaClasses = {
 const ctaClass = config.primaryCta ? ctaClasses[config.primaryCta.variant] : '';
 ---
 <a class="skip-link" href="#main">{config.skipLabel}</a>
-<header class:list={['site-header', surfaceClasses(surface ?? 'default'), {'site-header--sticky': options.sticky}]} data-surface={surface} data-mws-chrome-header>
-  <div class="shell header-inner navbar p-0 w-[min(1440px,calc(100%_-_80px))] [@media(max-width:900px)]:w-[calc(100%_-_40px)] [@media(max-width:360px)]:w-[calc(100%_-_32px)]!">
+<header class:list={['site-header', surfaceClasses(surface ?? 'default'), {'site-header--sticky': options.sticky}]} data-surface={surface} data-mws-chrome-header data-hero-nav={overHero && !surface || undefined}>
+  <div class="shell header-inner navbar min-h-(--header-row-height) p-0 w-[min(1440px,calc(100%_-_80px))] [@media(max-width:900px)]:w-[calc(100%_-_40px)] [@media(max-width:360px)]:w-[calc(100%_-_32px)]!">
     <a href={config.brand.homeHref} class:list={['wordmark', {'wordmark--has-mobile-logo': hasMobileLogo}]} aria-label={config.brand.name}>
       {hasLogo
         ? <span class="site-brand-image-pair site-brand-image-pair--header" aria-hidden="true">

@@ -11,6 +11,7 @@ import SiteChromeSearchHead from './SiteChromeSearchHead.astro';
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/montserrat';
+import '@fontsource-variable/montserrat/wght-italic.css';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/outfit';
 import '../styles/global.css';
@@ -26,6 +27,7 @@ const lightTheme = parseDaisyTheme(chrome.themes.lightCss, 'light').name;
 const darkTheme = parseDaisyTheme(chrome.themes.darkCss, 'dark').name;
 const defaultTheme = chrome.themes.defaultMode === 'dark' ? darkTheme : lightTheme;
 const favicon = resolveSiteFavicon(chrome);
+const backdrop = page?.hero.background?.kind;
 ---
 <!doctype html>
 <html lang="nb" data-theme={defaultTheme} data-mws-theme-mode={chrome.themes.defaultMode} data-mws-light-theme={lightTheme} data-mws-dark-theme={darkTheme}>
@@ -45,7 +47,7 @@ const favicon = resolveSiteFavicon(chrome);
   <AdvancedScripts sources={[chrome.advanced, page?.advanced]} placement="headerJs" />
 </head>
 <body class="site-shell" data-ui-shell>
-  <SiteChromeHeader config={chrome} />
+  <SiteChromeHeader config={chrome} overHero={backdrop === 'file' || backdrop === 'svg'} />
   <main id="main" data-service-width={page?.kind === 'service' ? chrome.contentWidths?.service ?? 'full' : undefined} data-pagefind-body={noindex ? undefined : ''} data-pagefind-ignore={noindex ? 'all' : undefined}><slot /></main>
   <SiteChromeFooter config={chrome} />
   {chrome.headerOptions.showSearch && chrome.search?.mode === 'pagefind' && <pagefind-modal reset-on-close></pagefind-modal>}

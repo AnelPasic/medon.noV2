@@ -94,7 +94,7 @@ const contentProps={title,headline:heading,text,price,descriptionDisplay,number,
     <slot />
     {(href || Astro.slots.has('actions')) && <div class:list={['card-actions', action === 'link' ? 'mt-auto pt-3' : 'mt-3']}>
       <slot name="actions">
-        {href && <a class={actionClasses(action)} href={href}>{label || title}<Arrow diagonal /></a>}
+        {href && <a class:list={[actionClasses(action), 'max-w-full whitespace-normal wrap-anywhere']} href={href}>{label || title}<Arrow diagonal /></a>}
       </slot>
     </div>}
   </div>}

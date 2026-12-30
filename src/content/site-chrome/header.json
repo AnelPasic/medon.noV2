@@ -3,6 +3,9 @@
     "name": "Medon",
     "homeHref": "/"
   },
+  "logoLight": "/images/branding/medon.svg",
+  "logoDark": "/images/branding/medon-dark.svg",
+  "mobileLogoLight": "/images/branding/medon-symbol.svg",
   "skipLabel": "Hopp til innhold",
   "navigationLabel": "Hovedmeny",
   "mobileNavigationLabel": "Mobilmeny",

@@ -12,9 +12,31 @@ const scrim = `color-mix(in oklab, var(--color-${surface}) 70%, transparent)`;
 {source ? (
   <div
     data-hero-background
-    class:list={['bg-cover bg-top bg-no-repeat', surfaceClasses(surface)]}
-    style={{ backgroundImage: `linear-gradient(${scrim}, ${scrim}), url("${source}")` }}
+    class:list={['relative isolate', surfaceClasses(surface)]}
+    style={{
+      '--hero-background-color': `var(--color-${surface})`,
+      '--hero-background-image': `linear-gradient(${scrim}, ${scrim}), url("${source}")`,
+    }}
   >
     <slot />
   </div>
 ) : <slot />}
+
+<style>
+  [data-hero-background]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--hero-background-color);
+    background-image: var(--hero-background-image);
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  :global(.site-header[data-hero-nav] ~ #main) > [data-hero-background]::before,
+  :global(.site-header[data-hero-nav] ~ #main > article) > [data-hero-background]::before {
+    inset-block-start: calc(0px - var(--header-row-height) - var(--header-border-width));
+  }
+</style>
